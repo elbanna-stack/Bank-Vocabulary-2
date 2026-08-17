@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>📚 Bank Vocabulary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ===================== TOKENS ===================== */
+:root{
+  --bg:#EEF1F7;
+  --surface:#FFFFFF;
+  --surface-2:#F5F7FB;
+  --surface-glass: rgba(255,255,255,.72);
+  --ink:#171B26;
+  --muted:#6B7280;
+  --border:#E5E8F0;
+  --shadow-sm: 0 1px 2px rgba(20,25,40,.05);
+  --shadow: 0 2px 6px rgba(20,25,40,.05), 0 10px 24px rgba(20,25,40,.06);
+  --shadow-lg: 0 10px 20px rgba(20,25,40,.06), 0 24px 48px rgba(20,25,40,.10);
+
+  --en:#4C6FE7;
+  --en-2:#6E8CF2;
+  --en-tint:#EEF1FE;
+  --ar:#B9812A;
+  --ar-2:#D3A550;
+  --ar-tint:#FBF2DF;
+
+  --success:#2E9E63;
+  --success-tint:#E4F5EC;
+  --danger:#D6483F;
+  --danger-tint:#FCEBEA;
+  --warn:#DB9A2E;
+  --warn-tint:#FBF1DE;
+
+  --radius:16px;
+  --radius-sm:10px;
+  --ease: cubic-bezier(.2,.8,.2,1);
+  --font-display:'Fraunces', serif;
+  --font-body:'Inter', sans-serif;
+  --font-mono:'JetBrains Mono', monospace;
+  --font-ar:'Noto Naskh Arabic', serif;
+}
+[data-theme="dark"]{
+  --bg:#0D111C;
+  --surface:#161C2A;
+  --surface-2:#1C2333;
+  --surface-glass: rgba(22,28,42,.78);
+  --ink:#EAEDF5;
+  --muted:#8E97AC;
+  --border:#26304480;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.3);
+  --shadow: 0 1px 1px rgba(0,0,0,.2), 0 12px 28px rgba(0,0,0,.32);
+  --shadow-lg: 0 8px 20px rgba(0,0,0,.35), 0 30px 60px rgba(0,0,0,.45);
+
+  --en-tint:#1C2A4D;
+  --ar-tint:#332711;
+  --success-tint:#132A20;
+  --danger-tint:#301B1A;
+  --warn-tint:#302410;
+}
+*{transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease);}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:78px;
+}
+h1,h2,h3,h4{font-family:var(--font-display); margin:0; letter-spacing:-.01em;}
+[lang="ar"], .ar-text{font-family:var(--font-ar); direction:rtl; unicode-bidi:plain-text;}
+button{font-family:inherit; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;}
+input,select,textarea{font-family:inherit;}
+input[type="checkbox"]{accent-color:var(--en); width:19px; height:19px; cursor:pointer; touch-action:manipulation; flex-shrink:0;}
+::selection{background:var(--en); color:#fff;}
+a{color:inherit;}
+
+/* ===================== LAYOUT SHELL ===================== */
+.shell{display:flex; min-height:100vh;}
+.sidebar{
+  width:240px; flex-shrink:0; background:var(--surface-glass); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  border-right:1px solid var(--border);
+  padding:20px 14px; position:sticky; top:0; height:100vh; display:flex; flex-direction:column; gap:2px;
+}
+.brand{display:flex; align-items:center; gap:11px; padding:6px 10px 24px;}
+.brand-badge{
+  width:40px; height:40px; border-radius:12px; background:linear-gradient(135deg,var(--en),var(--ar-2));
+  display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;
+  box-shadow:0 6px 16px rgba(76,111,231,.28);
+}
+.brand-text h1{font-size:16.5px; line-height:1.15;}
+.brand-text span{font-size:11px; color:var(--muted); font-weight:600; letter-spacing:.02em;}
+.navlink{
+  position:relative; display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:11px; color:var(--muted);
+  font-weight:600; font-size:13.5px; text-decoration:none; border:none; background:transparent; width:100%; text-align:left;
+  transition:background-color .18s var(--ease), color .18s var(--ease), transform .12s var(--ease);
+}
+.navlink .ic{font-size:16px; width:20px; text-align:center;}
+.navlink:hover{background:var(--surface-2); color:var(--ink); transform:translateX(1px);}
+.navlink.active{background:var(--en-tint); color:var(--en); font-weight:700;}
+.navlink.active::before{content:""; position:absolute; left:-14px; top:50%; transform:translateY(-50%); width:3px; height:18px; border-radius:0 4px 4px 0; background:var(--en);}
+.sidebar-foot{margin-top:auto; padding:10px; font-size:11px; color:var(--muted); border-top:1px solid var(--border); padding-top:14px; display:flex; align-items:center; gap:6px;}
+.sidebar-foot::before{content:"●"; color:var(--success); font-size:8px;}
+
+.main{flex:1; min-width:0; padding:28px 32px 60px; max-width:1180px;}
+.view{display:none;}
+.view.active{display:block; animation:fadeUp .4s var(--ease);}
+@keyframes fadeUp{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+
+/* Mobile bottom nav */
+.bottomnav{
+  display:none; position:fixed; bottom:0; left:0; right:0; background:var(--surface-glass);
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+  border-top:1px solid var(--border); padding:6px 2px calc(6px + env(safe-area-inset-bottom));
+  z-index:40; box-shadow:0 -8px 24px rgba(20,25,40,.08);
+}
+.bottomnav-scroll{display:flex; overflow-x:auto; gap:2px; scrollbar-width:none;}
+.bottomnav-scroll::-webkit-scrollbar{display:none;}
+.bn-item{
+  flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:3px; background:none; border:none;
+  color:var(--muted); font-size:9.5px; font-weight:700; padding:7px 13px; border-radius:12px; min-width:60px;
+  transition:color .18s var(--ease), background-color .18s var(--ease);
+}
+.bn-item .ic{font-size:18px; transition:transform .18s var(--ease);}
+.bn-item.active{color:var(--en); background:var(--en-tint);}
+.bn-item.active .ic{transform:translateY(-1px) scale(1.08);}
+
+.topbar{
+  display:none; align-items:center; justify-content:space-between; padding:14px 16px;
+  background:var(--surface-glass); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border); position:sticky; top:0; z-index:30;
+}
+.topbar h1{font-size:15px;}
+.icon-btn{background:var(--surface-2); border:1px solid var(--border); width:36px; height:36px; border-radius:11px; font-size:16px; display:flex; align-items:center; justify-content:center; transition:transform .15s var(--ease), background-color .15s var(--ease);}
+.icon-btn:hover{background:var(--en-tint); color:var(--en);}
+.icon-btn:active{transform:scale(.92);}
+
+@media (max-width: 880px){
+  .sidebar{display:none;}
+  .topbar{display:flex;}
+  .bottomnav{display:block;}
+  .main{padding:16px 14px 30px; max-width:100%;}
+}
+
+/* ===================== COMMON UI ===================== */
+.page-head{display:flex; align-items:flex-end; justify-content:space-between; gap:14px; margin-bottom:20px; flex-wrap:wrap;}
+.page-head h2{font-size:23px;}
+.page-head p{margin:4px 0 0; color:var(--muted); font-size:13px;}
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px; border-radius:12px; border:1px solid transparent;
+  padding:10px 16px; font-weight:700; font-size:13.5px; transition:transform .14s var(--ease), filter .15s var(--ease), box-shadow .15s var(--ease);
+}
+.btn:active{transform:scale(.96);}
+.btn-primary{background:var(--ink); color:var(--bg); box-shadow:0 1px 2px rgba(20,25,40,.06);}
+[data-theme="dark"] .btn-primary{background:linear-gradient(135deg,var(--en),var(--en-2)); color:#fff;}
+.btn-primary:hover{filter:brightness(1.1); box-shadow:0 8px 18px rgba(20,25,40,.16); transform:translateY(-1px);}
+[data-theme="dark"] .btn-primary:hover{box-shadow:0 8px 20px rgba(76,111,231,.35);}
+.btn-outline{background:var(--surface); border-color:var(--border); color:var(--ink);}
+.btn-outline:hover{background:var(--surface-2); border-color:var(--muted); transform:translateY(-1px);}
+.btn-danger{background:var(--danger-tint); color:var(--danger); border-color:transparent;}
+.btn-danger:hover{filter:brightness(1.05); transform:translateY(-1px);}
+.btn-ghost{background:transparent; color:var(--muted); border:none; padding:8px 10px;}
+.btn-sm{padding:6px 11px; font-size:12px; border-radius:9px;}
+.btn-block{width:100%;}
+.btn:disabled{opacity:.45; cursor:not-allowed; transform:none !important;}
+.form-footer{display:flex; gap:9px; margin-top:8px;}
+.form-footer .btn{flex:1;}
+
+.fab{
+  position:fixed; right:22px; bottom:96px; z-index:35; background:linear-gradient(135deg,var(--en),var(--en-2)); color:#fff; border:none;
+  border-radius:50%; width:57px; height:57px; font-size:26px; box-shadow:0 10px 26px rgba(76,111,231,.42);
+  display:flex; align-items:center; justify-content:center; transition:transform .18s var(--ease), box-shadow .18s var(--ease), opacity .18s var(--ease);
+  clip-path:circle(50%); /* keeps click/hit area to the visible circle so it never silently blocks buttons under its square corners */
+}
+.fab:active{transform:scale(.92);}
+.fab.hide-for-selection{opacity:0; pointer-events:none; transform:scale(.7);}
+@media (min-width:881px){ .fab{display:none;} }
+
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow);}
+.stat-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-bottom:28px;}
+@media (max-width:880px){ .stat-grid{grid-template-columns:repeat(2,1fr);} }
+.stat-card{
+  padding:17px 18px; border-radius:var(--radius); border:1px solid var(--border); background:var(--surface);
+  position:relative; overflow:hidden; transition:transform .18s var(--ease), box-shadow .18s var(--ease);
+}
+.stat-card:hover{transform:translateY(-3px); box-shadow:var(--shadow);}
+.stat-card .lbl{font-size:11.5px; font-weight:700; color:var(--muted); display:flex; align-items:center; gap:6px;}
+.stat-card .num{font-family:var(--font-mono); font-size:27px; font-weight:700; margin-top:7px; letter-spacing:-.01em;}
+
+.section-title{font-size:14px; font-weight:800; margin:28px 0 13px; display:flex; align-items:center; gap:8px;}
+
+/* Vocab card - "catalog ticket" motif */
+.vocab-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px;}
+.vcard{
+  position:relative; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  padding:15px 15px 13px 18px; cursor:pointer; overflow:hidden;
+  transition:transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s var(--ease);
+}
+.vcard:hover{transform:translateY(-3px); box-shadow:var(--shadow-lg); border-color:transparent;}
+.vcard::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; border-radius:0 3px 3px 0;}
+.vcard.lang-english::before{background:linear-gradient(var(--en),var(--en-2));}
+.vcard.lang-arabic::before{background:linear-gradient(var(--ar),var(--ar-2));}
+.vcard-top{display:flex; align-items:center; justify-content:space-between; gap:6px;}
+.vcard-check{position:absolute; top:14px; right:14px; z-index:2;}
+.vcard.has-check{padding-right:40px;}
+.flagchip{font-size:11px; font-weight:800; padding:3px 8px; border-radius:20px;}
+.flagchip.en{background:var(--en-tint); color:var(--en);}
+.flagchip.ar{background:var(--ar-tint); color:var(--ar);}
+.statusdot{width:9px; height:9px; border-radius:50%; flex-shrink:0;}
+.statusdot.baru{background:var(--danger);}
+.statusdot.sedang{background:var(--warn);}
+.statusdot.dikuasai{background:var(--success);}
+.vcard .word{font-family:var(--font-display); font-size:19px; font-weight:600; margin-top:9px;}
+.vcard .word.ar-text{font-family:var(--font-ar); font-size:22px;}
+.vcard .meaning{color:var(--muted); font-size:13px; margin-top:2px;}
+.vcard .metarow{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap;}
+.tagchip{font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:7px; background:var(--surface-2); color:var(--muted); border:1px solid var(--border);}
+.vcard-actions{display:flex; gap:6px; margin-top:11px; border-top:1px dashed var(--border); padding-top:10px; position:relative; z-index:1;}
+.vcard-actions button{flex:1; min-height:38px;}
+
+.empty{text-align:center; padding:50px 20px; color:var(--muted);}
+.empty .ic{font-size:38px; margin-bottom:8px;}
+.empty b{color:var(--ink); display:block; margin-bottom:4px; font-size:14.5px;}
+
+/* Toolbar */
+.toolbar{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; align-items:center;}
+.search-box{position:relative; flex:1; min-width:200px;}
+.search-box input{width:100%; padding:11px 14px 11px 38px; border-radius:11px; border:1px solid var(--border); background:var(--surface); color:var(--ink); font-size:13.5px;}
+.search-box::before{content:"🔍"; position:absolute; left:12px; top:50%; transform:translateY(-50%); font-size:13px; opacity:.6;}
+.seg{display:flex; background:var(--surface-2); border:1px solid var(--border); border-radius:11px; padding:3px; gap:2px;}
+.seg button{background:transparent; border:none; padding:8px 13px; border-radius:8px; font-size:12.5px; font-weight:700; color:var(--muted);}
+.seg button.active{background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.08);}
+select.filter-sel{padding:9px 12px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--ink); font-size:12.5px; font-weight:600;}
+
+/* Modal */
+.overlay{position:fixed; inset:0; background:rgba(10,13,22,.5); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); display:none; align-items:flex-end; justify-content:center; z-index:100; padding:0; animation:overlayIn .2s var(--ease);}
+@keyframes overlayIn{from{opacity:0;} to{opacity:1;}}
+.overlay.open{display:flex;}
+@media (min-width:640px){ .overlay{align-items:center; padding:20px;} }
+.modal{background:var(--surface); width:100%; max-width:520px; border-radius:20px 20px 0 0; max-height:92vh; overflow-y:auto; box-shadow:var(--shadow); animation:slideUp .25s ease;}
+@media (min-width:640px){ .modal{border-radius:18px;} }
+@keyframes slideUp{from{transform:translateY(24px); opacity:0;} to{transform:none; opacity:1;}}
+.modal-head{display:flex; align-items:center; justify-content:space-between; padding:18px 20px 8px; position:sticky; top:0; background:var(--surface); z-index:2;}
+.modal-head h3{font-size:17px;}
+.modal-body{padding:6px 20px 22px;}
+.modal-body.small{padding-bottom:20px;}
+
+.field{margin-bottom:14px;}
+.field label{display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;}
+.field .req{color:var(--danger);}
+.field input, .field select, .field textarea{
+  width:100%; padding:11px 13px; border-radius:10px; border:1px solid var(--border); background:var(--surface-2); color:var(--ink); font-size:14px;
+}
+.field textarea{resize:vertical; min-height:56px;}
+.field input:focus, .field select:focus, .field textarea:focus{outline:2px solid var(--en); outline-offset:1px; background:var(--surface);}
+.field.err input, .field.err textarea{outline:2px solid var(--danger);}
+.field-error{color:var(--danger); font-size:11.5px; margin-top:5px; font-weight:600; display:none;}
+.field.err .field-error{display:block;}
+.langpick{display:flex; gap:8px;}
+.langpick button{flex:1; padding:12px; border-radius:11px; border:2px solid var(--border); background:var(--surface-2); font-weight:700; font-size:14px; color:var(--muted);}
+.langpick button.sel-en.active{border-color:var(--en); background:var(--en-tint); color:var(--en);}
+.langpick button.sel-ar.active{border-color:var(--ar); background:var(--ar-tint); color:var(--ar);}
+.field-row{display:flex; gap:10px;}
+.field-row .field{flex:1;}
+
+/* Detail modal */
+.detail-head{padding:22px 20px 16px; text-align:center; border-bottom:1px dashed var(--border);}
+.detail-head .word{font-family:var(--font-display); font-size:28px; font-weight:600;}
+.detail-head .word.ar-text{font-family:var(--font-ar);}
+.detail-head .pron{color:var(--muted); font-size:13px; margin-top:3px;}
+.detail-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:16px 20px;}
+.dbox{background:var(--surface-2); border-radius:10px; padding:10px 12px;}
+.dbox .k{font-size:10.5px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.03em;}
+.dbox .v{font-size:14px; font-weight:600; margin-top:3px;}
+.example-block{margin:0 20px 16px; background:var(--surface-2); border-radius:12px; padding:14px;}
+.example-block .ex{font-style:italic; font-size:14px;}
+.example-block .ex.ar-text{font-style:normal; font-size:17px;}
+.example-block .tr{color:var(--muted); font-size:13px; margin-top:6px;}
+.status-row{padding:0 20px 20px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+.status-row .lbl{font-size:12px; font-weight:700; color:var(--muted); margin-right:2px;}
+.status-btn{padding:7px 12px; border-radius:9px; font-size:12px; font-weight:700; border:1px solid var(--border); background:var(--surface-2); color:var(--muted);}
+.status-btn.baru.on{background:var(--danger-tint); color:var(--danger); border-color:transparent;}
+.status-btn.sedang.on{background:var(--warn-tint); color:var(--warn); border-color:transparent;}
+.status-btn.dikuasai.on{background:var(--success-tint); color:var(--success); border-color:transparent;}
+.detail-actions{display:flex; gap:8px; padding:0 20px 20px;}
+.detail-actions .btn{flex:1;}
+.stat-mini{display:flex; gap:14px; padding:0 20px 18px; font-size:12.5px; color:var(--muted);}
+.stat-mini b{color:var(--ink);}
+
+/* Confirm modal */
+.confirm-modal{max-width:360px; text-align:center; padding-top:6px;}
+.confirm-modal .ic{font-size:34px; margin:14px 0 6px;}
+.confirm-modal p{color:var(--muted); font-size:13.5px; padding:0 20px;}
+.confirm-actions{display:flex; gap:8px; padding:18px 20px 20px;}
+.confirm-actions .btn{flex:1;}
+
+/* Toast */
+.toast-wrap{position:fixed; top:16px; left:50%; transform:translateX(-50%); z-index:200; display:flex; flex-direction:column; gap:8px; align-items:center; width:92%; max-width:420px;}
+.toast{
+  background:var(--ink); color:var(--bg); padding:12px 18px; border-radius:12px; font-size:13px; font-weight:600;
+  box-shadow:var(--shadow-lg); display:flex; align-items:center; gap:8px; animation:toastIn .3s var(--ease);
+}
+.toast.err{background:var(--danger); color:#fff;}
+.toast.ok{background:var(--success); color:#fff;}
+@keyframes toastIn{from{opacity:0; transform:translateY(-12px) scale(.96);} to{opacity:1; transform:none;}}
+
+/* Quiz */
+.quiz-setup-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0;}
+@media (max-width:560px){ .quiz-setup-grid{grid-template-columns:1fr;} }
+.option-grid{display:flex; gap:8px; flex-wrap:wrap;}
+.opt-pill{padding:9px 14px; border-radius:10px; border:1.5px solid var(--border); background:var(--surface); font-weight:700; font-size:13px; color:var(--muted);}
+.opt-pill.active{border-color:var(--en); background:var(--en-tint); color:var(--en);}
+
+.quiz-card{max-width:560px; margin:0 auto; background:var(--surface); border:1px solid var(--border); border-radius:20px; box-shadow:var(--shadow); position:relative; overflow:hidden;}
+.quiz-card::after{content:""; position:absolute; top:60px; left:-9px; right:-9px; border-top:2px dashed var(--border);}
+.quiz-top{display:flex; justify-content:space-between; align-items:center; padding:14px 20px; font-size:12px; font-weight:700; color:var(--muted);}
+.quiz-progress{height:6px; background:var(--surface-2);}
+.quiz-progress-bar{height:100%; background:linear-gradient(90deg,var(--en),var(--en-2)); transition:width .4s var(--ease); border-radius:0 4px 4px 0;}
+.quiz-q{padding:32px 24px 8px; text-align:center;}
+.quiz-q .tag{font-size:11px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.04em;}
+.quiz-q .prompt{font-family:var(--font-display); font-size:26px; font-weight:600; margin-top:10px;}
+.quiz-q .prompt.ar-text{font-family:var(--font-ar); font-size:30px;}
+.quiz-opts{display:flex; flex-direction:column; gap:10px; padding:22px 20px 24px;}
+.quiz-opt{
+  text-align:left; padding:13px 16px; border-radius:13px; border:1.5px solid var(--border); background:var(--surface);
+  font-size:14.5px; font-weight:600; display:flex; align-items:center; gap:10px;
+  transition:transform .15s var(--ease), border-color .15s var(--ease), background-color .15s var(--ease), box-shadow .15s var(--ease);
+}
+.quiz-opt .letter{width:24px; height:24px; border-radius:50%; background:var(--surface-2); display:flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:800; flex-shrink:0; transition:inherit;}
+.quiz-opt:hover:not(:disabled){border-color:var(--en); transform:translateX(2px); box-shadow:var(--shadow-sm);}
+.quiz-opt.correct{background:var(--success-tint); border-color:var(--success); color:var(--success); animation:popIn .3s var(--ease);}
+.quiz-opt.correct .letter{background:var(--success); color:#fff;}
+.quiz-opt.wrong{background:var(--danger-tint); border-color:var(--danger); color:var(--danger); animation:shake .3s var(--ease);}
+.quiz-opt.wrong .letter{background:var(--danger); color:#fff;}
+.quiz-opt:disabled{cursor:default;}
+@keyframes popIn{0%{transform:scale(.97);} 60%{transform:scale(1.01);} 100%{transform:scale(1);}}
+@keyframes shake{0%,100%{transform:translateX(0);} 25%{transform:translateX(-4px);} 75%{transform:translateX(4px);}}
+.quiz-foot{padding:0 20px 22px;}
+.feedback-banner{margin:0 20px 16px; padding:11px 14px; border-radius:11px; font-weight:800; font-size:13.5px; text-align:center; display:none;}
+.feedback-banner.show{display:block;}
+.feedback-banner.correct{background:var(--success-tint); color:var(--success);}
+.feedback-banner.wrong{background:var(--danger-tint); color:var(--danger);}
+
+.result-hero{text-align:center; padding:30px 20px 10px;}
+.result-hero .score{font-family:var(--font-mono); font-size:52px; font-weight:700; color:var(--en);}
+.result-stats{display:flex; justify-content:center; gap:26px; margin:14px 0 24px; flex-wrap:wrap;}
+.result-stats div{text-align:center;}
+.result-stats .n{font-family:var(--font-mono); font-size:20px; font-weight:700;}
+.result-stats .l{font-size:11px; color:var(--muted); font-weight:700;}
+.review-list{display:flex; flex-direction:column; gap:8px; padding:0 4px;}
+.review-item{padding:12px 14px; border-radius:11px; border:1px solid var(--border); font-size:13px;}
+.review-item.wrong{background:var(--danger-tint);}
+.review-item.right{background:var(--success-tint);}
+.review-item .w{font-weight:800; font-size:14.5px;}
+.review-item .a{color:var(--muted); margin-top:3px;}
+
+/* Flashcard */
+.flash-wrap{max-width:440px; margin:10px auto 0;}
+.flash-card{
+  perspective:1200px; height:280px; cursor:pointer;
+}
+.flash-inner{position:relative; width:100%; height:100%; transition:transform .5s cubic-bezier(.4,.2,.2,1); transform-style:preserve-3d;}
+.flash-inner.flipped{transform:rotateY(180deg);}
+.flash-face{
+  position:absolute; inset:0; backface-visibility:hidden; border-radius:20px; border:1px solid var(--border);
+  background:var(--surface); box-shadow:var(--shadow); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; text-align:center;
+}
+.flash-back{transform:rotateY(180deg); gap:10px;}
+.flash-face .word{font-family:var(--font-display); font-size:32px; font-weight:600;}
+.flash-face .word.ar-text{font-family:var(--font-ar); font-size:36px;}
+.flash-face .hint{color:var(--muted); font-size:12px; margin-top:14px; font-weight:600;}
+.flash-back .meaning{font-size:22px; font-weight:700;}
+.flash-back .ex{font-style:italic; font-size:13px; color:var(--muted); margin-top:6px; max-width:320px;}
+.flash-actions{display:flex; gap:10px; margin-top:16px;}
+.flash-actions button{flex:1; padding:13px;}
+.flash-progress{text-align:center; color:var(--muted); font-size:12.5px; font-weight:700; margin-top:14px;}
+
+/* Review page */
+.review-card-row{display:flex; align-items:center; gap:12px; padding:13px 14px; border-radius:12px; border:1px solid var(--border); background:var(--surface); margin-bottom:8px;}
+.review-card-row .word{font-weight:700; font-size:14.5px;}
+.review-card-row .sub{font-size:11.5px; color:var(--muted);}
+.pill-flag{font-size:10px; font-weight:800; padding:3px 8px; border-radius:20px;}
+
+/* Progress table */
+.ptable{width:100%; border-collapse:collapse; font-size:13px;}
+.ptable th{text-align:left; font-size:10.5px; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); padding:8px 10px; border-bottom:1px solid var(--border);}
+.ptable td{padding:10px; border-bottom:1px solid var(--border); vertical-align:middle;}
+.acc-bar{width:70px; height:6px; background:var(--surface-2); border-radius:6px; overflow:hidden; display:inline-block; vertical-align:middle; margin-right:6px;}
+.acc-bar-fill{height:100%; background:var(--success);}
+.warn-tag{background:var(--warn-tint); color:var(--warn); font-size:10.5px; font-weight:800; padding:3px 7px; border-radius:7px;}
+
+/* Settings */
+.settings-row{display:flex; align-items:center; justify-content:space-between; padding:16px 4px; border-bottom:1px solid var(--border);}
+.settings-row:last-child{border-bottom:none;}
+.settings-row .t{font-weight:700; font-size:14px;}
+.settings-row .d{font-size:12px; color:var(--muted); margin-top:2px;}
+.switch{width:46px; height:26px; background:var(--surface-2); border:1px solid var(--border); border-radius:20px; position:relative; flex-shrink:0;}
+.switch::after{content:""; position:absolute; width:20px; height:20px; border-radius:50%; background:var(--muted); top:2px; left:2px; transition:.2s;}
+.switch.on{background:var(--en);}
+.switch.on::after{transform:translateX(20px); background:#fff;}
+input[type=file]{display:none;}
+
+.section-card{padding:18px 18px 6px; margin-bottom:16px;}
+.section-card h4{font-size:13.5px; margin-bottom:2px;}
+.subgroup{display:flex; flex-direction:column;}
+
+.chip-lang{font-size:10px; font-weight:800; padding:2px 7px; border-radius:20px;}
+.chip-lang.en{background:var(--en-tint); color:var(--en);}
+.chip-lang.ar{background:var(--ar-tint); color:var(--ar);}
+
+/* Selection bar (Create a Sentence entry point on Vocabulary page) */
+.selection-bar{
+  position:fixed; left:50%; transform:translateX(-50%) translateY(120%); bottom:84px; z-index:36;
+  background:var(--ink); color:var(--bg); border-radius:14px; padding:11px 12px 11px 18px; box-shadow:var(--shadow-lg);
+  display:flex; align-items:center; gap:14px; max-width:92%; transition:transform .25s var(--ease);
+}
+[data-theme="dark"] .selection-bar{background:var(--surface); border:1px solid var(--border); color:var(--ink);}
+.selection-bar.show{transform:translateX(-50%) translateY(0);}
+.selection-bar .cnt{font-size:13px; font-weight:700; white-space:nowrap;}
+@media (min-width:881px){ .selection-bar{bottom:26px;} }
+
+/* Sentence picker */
+.picker-list{max-height:280px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; padding:2px;}
+.picker-row{display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:11px; border:1px solid var(--border); background:var(--surface-2); transition:border-color .15s var(--ease), background-color .15s var(--ease);}
+.picker-row.checked{border-color:var(--en); background:var(--en-tint);}
+.picker-row label{flex:1; display:flex; align-items:center; gap:9px; cursor:pointer; min-width:0;}
+.picker-row .w{font-weight:700; font-size:13.5px;}
+.picker-row .m{color:var(--muted); font-size:12px;}
+
+.lang-toggle{display:flex; gap:8px; margin:14px 0;}
+.lang-toggle button{flex:1; padding:10px; border-radius:11px; border:1.5px solid var(--border); background:var(--surface); font-weight:700; font-size:13px; color:var(--muted);}
+.lang-toggle button.active{border-color:var(--en); background:var(--en-tint); color:var(--en);}
+
+.sentence-loading{display:flex; flex-direction:column; align-items:center; gap:12px; padding:34px 20px; color:var(--muted); font-weight:700; font-size:13.5px;}
+.spinner{width:30px; height:30px; border-radius:50%; border:3px solid var(--border); border-top-color:var(--en); animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.sentence-result{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); animation:fadeUp .35s var(--ease);}
+.sentence-result .lbl{font-size:10.5px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:6px;}
+.sentence-result .en-sent{font-family:var(--font-display); font-size:19px; font-weight:600; line-height:1.5;}
+.sentence-result .en-sent.ar-text{font-family:var(--font-ar); font-size:23px;}
+.sentence-result .id-sent{color:var(--muted); font-size:14px; margin-top:4px; font-style:italic;}
+.sentence-result .divider{height:1px; background:var(--border); margin:16px 0;}
+.sentence-result .used-chips{display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;}
+.sentence-result .actions{display:flex; gap:8px; margin-top:18px;}
+.sentence-result .actions .btn{flex:1;}
+
+.sentence-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:16px 18px; margin-bottom:10px; position:relative;}
+.sentence-card .en-sent{font-family:var(--font-display); font-size:16.5px; font-weight:600; line-height:1.5; padding-right:30px;}
+.sentence-card .en-sent.ar-text{font-family:var(--font-ar); font-size:19px;}
+.sentence-card .id-sent{color:var(--muted); font-size:13px; margin-top:4px; font-style:italic;}
+.sentence-card .meta-row{display:flex; align-items:center; justify-content:space-between; margin-top:12px; gap:8px; flex-wrap:wrap;}
+.sentence-card .used-chips{display:flex; gap:6px; flex-wrap:wrap;}
+.sentence-card .date{font-size:11px; color:var(--muted); white-space:nowrap;}
+.sentence-card .del-sentence{position:absolute; top:14px; right:14px; width:30px; height:30px; border-radius:9px; background:var(--danger-tint); color:var(--danger); border:none; display:flex; align-items:center; justify-content:center; font-size:14px;}
+
+::-webkit-scrollbar{width:8px; height:8px;}
+::-webkit-scrollbar-thumb{background:var(--border); border-radius:8px;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+}
+</style>
+</head>
+<body>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<div class="shell">
+  <!-- SIDEBAR (desktop) -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-badge">📚</div>
+      <div class="brand-text">
+        <h1>Bank Vocabulary</h1>
+        <span>EN &amp; AR Learning</span>
+      </div>
+    </div>
+    <nav id="sideNav"></nav>
+    <div class="sidebar-foot">Tersimpan otomatis di browser ini · localStorage</div>
+  </aside>
+
+  <!-- TOPBAR (mobile) -->
+  <div class="topbar">
+    <h1 id="topbarTitle">📚 Bank Vocabulary</h1>
+    <button class="icon-btn" id="topThemeBtn">🌙</button>
+  </div>
+
+  <main class="main">
+
+    <!-- ============ DASHBOARD ============ -->
+    <section class="view" id="view-dashboard">
+      <div class="page-head">
+        <div>
+          <h2>📚 BANK VOCABULARY</h2>
+          <p>English &amp; Arabic Vocabulary Learning</p>
+        </div>
+        <button class="btn btn-primary" data-nav="add">+ Tambah Vocabulary</button>
+      </div>
+
+      <div class="stat-grid" id="dashStats"></div>
+
+      <div class="section-title">🕐 Recent Vocabulary</div>
+      <div id="recentList" class="card" style="padding:6px 4px;"></div>
+
+      <div class="section-title">📅 Perlu Direview Hari Ini</div>
+      <div id="dashReview" class="card" style="padding:6px 4px;"></div>
+    </section>
+
+    <!-- ============ VOCAB LIST ============ -->
+    <section class="view" id="view-vocab">
+      <div class="page-head">
+        <div><h2>📚 My Vocabulary</h2><p id="vocabCount"></p></div>
+        <button class="btn btn-primary" data-nav="add">+ Tambah</button>
+      </div>
+      <div class="toolbar">
+        <div class="search-box"><input id="searchInput" placeholder="Cari kata, arti, contoh, atau kategori..."></div>
+      </div>
+      <div class="toolbar">
+        <div class="seg" id="langSeg">
+          <button data-lang="all" class="active">🌎 Semua</button>
+          <button data-lang="english">🇬🇧 English</button>
+          <button data-lang="arabic">🇸🇦 Arabic</button>
+        </div>
+        <select class="filter-sel" id="catFilter"><option value="all">Semua Kategori</option></select>
+        <select class="filter-sel" id="levelFilter"><option value="all">Semua Level</option></select>
+        <select class="filter-sel" id="statusFilter">
+          <option value="all">Semua Status</option>
+          <option value="baru">🔴 Baru</option>
+          <option value="sedang">🟡 Sedang Dipelajari</option>
+          <option value="dikuasai">🟢 Dikuasai</option>
+        </select>
+      </div>
+      <div id="vocabGrid" class="vocab-grid"></div>
+    </section>
+
+    <!-- ============ CREATE A SENTENCE ============ -->
+    <section class="view" id="view-sentence">
+      <div class="page-head"><div><h2>✍️ Create a Sentence</h2><p>Buat kalimat otomatis dari vocabulary yang sudah kamu simpan</p></div></div>
+
+      <div class="card" style="padding:20px;">
+        <div class="section-title" style="margin-top:0;">Pilih Vocabulary</div>
+        <div class="toolbar" style="margin-bottom:10px;">
+          <div class="search-box"><input id="sentSearchInput" placeholder="Cari vocabulary..."></div>
+        </div>
+        <div class="picker-list" id="sentPickerList"></div>
+        <div id="sentLangToggleWrap"></div>
+        <div style="margin-top:18px;">
+          <button class="btn btn-primary btn-block" id="generateSentenceBtn">✍️ Create a Sentence</button>
+          <p id="sentWarn" style="color:var(--danger); font-size:12.5px; font-weight:600; margin-top:10px; display:none;"></p>
+        </div>
+      </div>
+
+      <div id="sentResultWrap" style="margin-top:18px;"></div>
+
+      <div class="section-title">💾 Saved Sentences</div>
+      <div id="savedSentencesList"></div>
+    </section>
+
+    <!-- ============ QUIZ SETUP ============ -->
+    <section class="view" id="view-quiz">
+      <div class="page-head"><div><h2>🧠 Quiz</h2><p>Soal dibuat otomatis dari vocabulary kamu</p></div></div>
+      <div class="card" style="padding:20px;">
+        <div class="section-title" style="margin-top:0;">🌐 Pilih Bahasa</div>
+        <div class="option-grid" id="quizLangOpts">
+          <button class="opt-pill active" data-val="all">🌎 Semua</button>
+          <button class="opt-pill" data-val="english">🇬🇧 English</button>
+          <button class="opt-pill" data-val="arabic">🇸🇦 Arabic</button>
+        </div>
+        <div class="section-title">🔢 Jumlah Soal</div>
+        <div class="option-grid" id="quizCountOpts">
+          <button class="opt-pill active" data-val="5">5 Soal</button>
+          <button class="opt-pill" data-val="10">10 Soal</button>
+          <button class="opt-pill" data-val="20">20 Soal</button>
+          <button class="opt-pill" data-val="all">Semua Vocabulary</button>
+        </div>
+        <div class="section-title">🔥 Mode</div>
+        <div class="option-grid" id="quizModeOpts">
+          <button class="opt-pill active" data-val="normal">Semua Vocabulary</button>
+          <button class="opt-pill" data-val="review">🔥 Review (Belum Dikuasai)</button>
+        </div>
+        <div style="margin-top:22px;">
+          <button class="btn btn-primary btn-block" id="startQuizBtn">🚀 Mulai Quiz</button>
+          <p id="quizWarn" style="color:var(--danger); font-size:12.5px; font-weight:600; margin-top:10px; display:none;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ PLAY -->
+    <section class="view" id="view-quiz-play">
+      <div class="quiz-card">
+        <div class="quiz-progress"><div class="quiz-progress-bar" id="quizProgBar"></div></div>
+        <div class="quiz-top">
+          <span id="quizIndexLabel">Soal 1/5</span>
+          <span id="quizScoreLabel">✅ 0 &nbsp; ❌ 0</span>
+        </div>
+        <div class="quiz-q">
+          <div class="tag" id="quizQTag">Apa artinya?</div>
+          <div class="prompt" id="quizPrompt">word</div>
+        </div>
+        <div class="feedback-banner" id="quizFeedback"></div>
+        <div class="quiz-opts" id="quizOpts"></div>
+        <div class="quiz-foot">
+          <button class="btn btn-primary btn-block" id="quizNextBtn" style="display:none;">Lanjut →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ RESULT -->
+    <section class="view" id="view-quiz-result">
+      <div class="card" style="max-width:560px; margin:0 auto;">
+        <div class="result-hero">
+          <div style="font-size:15px; font-weight:800;">🎉 QUIZ SELESAI</div>
+          <div class="score" id="resultScore">0%</div>
+        </div>
+        <div class="result-stats">
+          <div><div class="n" id="resTotal">0</div><div class="l">TOTAL SOAL</div></div>
+          <div><div class="n" style="color:var(--success)" id="resCorrect">0</div><div class="l">BENAR</div></div>
+          <div><div class="n" style="color:var(--danger)" id="resWrong">0</div><div class="l">SALAH</div></div>
+        </div>
+        <div style="padding:0 20px 20px;">
+          <div class="review-list" id="resultList"></div>
+        </div>
+        <div style="display:flex; gap:8px; padding:0 20px 20px;">
+          <button class="btn btn-outline" style="flex:1;" data-nav="quiz">Quiz Lagi</button>
+          <button class="btn btn-primary" style="flex:1;" data-nav="dashboard">Dashboard</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FLASHCARD SETUP ============ -->
+    <section class="view" id="view-flash-setup">
+      <div class="page-head"><div><h2>🃏 Flashcard</h2><p>Latihan mengingat kata dengan kartu</p></div></div>
+      <div class="card" style="padding:20px;">
+        <div class="section-title" style="margin-top:0;">🌐 Pilih Bahasa</div>
+        <div class="option-grid" id="flashLangOpts">
+          <button class="opt-pill active" data-val="all">🌎 Semua</button>
+          <button class="opt-pill" data-val="english">🇬🇧 English</button>
+          <button class="opt-pill" data-val="arabic">🇸🇦 Arabic</button>
+        </div>
+        <div class="section-title">🔥 Mode</div>
+        <div class="option-grid" id="flashModeOpts">
+          <button class="opt-pill active" data-val="normal">Semua Vocabulary</button>
+          <button class="opt-pill" data-val="review">🔥 Belum Dikuasai</button>
+        </div>
+        <div style="margin-top:22px;">
+          <button class="btn btn-primary btn-block" id="startFlashBtn">🚀 Mulai Flashcard</button>
+          <p id="flashWarn" style="color:var(--danger); font-size:12.5px; font-weight:600; margin-top:10px; display:none;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLASHCARD PLAY -->
+    <section class="view" id="view-flash-play">
+      <div class="flash-wrap">
+        <div class="flash-card" id="flashCardEl">
+          <div class="flash-inner" id="flashInner">
+            <div class="flash-face flash-front">
+              <div class="flagchip en" id="flashFlag">🇬🇧 English</div>
+              <div class="word" id="flashWord" style="margin-top:14px;">word</div>
+              <div class="hint">👆 Ketuk kartu / tombol untuk lihat arti</div>
+            </div>
+            <div class="flash-face flash-back">
+              <div class="meaning" id="flashMeaning">arti</div>
+              <div class="ex" id="flashExample"></div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-actions">
+          <button class="btn btn-danger" id="flashNoBtn">❌ Belum Ingat</button>
+          <button class="btn btn-primary" id="flashYesBtn" style="background:var(--success); color:#fff;">✅ Sudah Ingat</button>
+        </div>
+        <div class="flash-progress" id="flashProgress">Kartu 1 dari 10</div>
+      </div>
+    </section>
+
+    <!-- ============ REVIEW HARIAN ============ -->
+    <section class="view" id="view-review">
+      <div class="page-head"><div><h2>📅 Review Hari Ini</h2><p>Prioritas: sering salah → baru → belum dikuasai</p></div></div>
+      <div class="card" style="padding:16px;" id="reviewToday"></div>
+
+      <div class="section-title">⚠️ Vocabulary yang Perlu Diulang</div>
+      <div class="card" style="padding:16px;" id="reviewNeeded"></div>
+    </section>
+
+    <!-- ============ PROGRESS ============ -->
+    <section class="view" id="view-progress">
+      <div class="page-head"><div><h2>📊 Progress Belajar</h2></div></div>
+      <div class="stat-grid" id="progressStats"></div>
+      <div class="card" style="padding:6px 4px; overflow-x:auto;">
+        <table class="ptable" id="progressTable"></table>
+      </div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section class="view" id="view-settings">
+      <div class="page-head"><div><h2>⚙️ Settings</h2></div></div>
+
+      <div class="card section-card">
+        <div class="settings-row">
+          <div><div class="t">🌙 Dark Mode</div><div class="d">Tampilan gelap untuk mata lebih nyaman</div></div>
+          <div class="switch" id="themeSwitch"></div>
+        </div>
+      </div>
+
+      <div class="card section-card">
+        <h4>Export &amp; Import</h4>
+        <div class="d" style="color:var(--muted); font-size:12px; margin-bottom:10px;">Simpan atau muat ulang vocabulary dalam format JSON.</div>
+        <div class="subgroup">
+          <div class="settings-row">
+            <div><div class="t">⬇️ Export Vocabulary</div><div class="d">Unduh semua vocabulary ke file JSON</div></div>
+            <button class="btn btn-outline btn-sm" id="exportBtn">Export</button>
+          </div>
+          <div class="settings-row">
+            <div><div class="t">⬆️ Import Vocabulary</div><div class="d">Muat vocabulary dari file JSON</div></div>
+            <label class="btn btn-outline btn-sm" for="importFile">Import</label>
+            <input type="file" id="importFile" accept="application/json">
+          </div>
+        </div>
+      </div>
+
+      <div class="card section-card">
+        <h4>Backup</h4>
+        <div class="d" style="color:var(--muted); font-size:12px; margin-bottom:10px;">Cadangkan semua data: vocabulary, statistik, dan history quiz.</div>
+        <div class="subgroup">
+          <div class="settings-row">
+            <div><div class="t">💾 Backup Semua Data</div><div class="d">Termasuk statistik &amp; history quiz</div></div>
+            <button class="btn btn-outline btn-sm" id="backupBtn">Backup</button>
+          </div>
+          <div class="settings-row">
+            <div><div class="t">♻️ Restore Data</div><div class="d">Pulihkan dari file backup</div></div>
+            <label class="btn btn-outline btn-sm" for="restoreFile">Restore</label>
+            <input type="file" id="restoreFile" accept="application/json">
+          </div>
+        </div>
+      </div>
+
+      <div class="card section-card">
+        <h4 style="color:var(--danger);">Zona Berbahaya</h4>
+        <div class="settings-row">
+          <div><div class="t">🗑️ Hapus Semua Data</div><div class="d">Menghapus seluruh vocabulary &amp; statistik secara permanen</div></div>
+          <button class="btn btn-danger btn-sm" id="resetAllBtn">Reset</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- BOTTOM NAV (mobile) -->
+<div class="bottomnav"><div class="bottomnav-scroll" id="bottomNav"></div></div>
+
+<!-- SELECTION BAR (Create a Sentence entry point) -->
+<div class="selection-bar" id="selectionBar">
+  <span class="cnt" id="selectionCount">0 dipilih</span>
+  <button class="btn btn-sm" id="selectionClearBtn" style="background:transparent; border:1px solid currentColor; color:inherit;">Batal</button>
+  <button class="btn btn-sm" id="selectionGoBtn" style="background:var(--en); color:#fff;">✍️ Create a Sentence</button>
+</div>
+
+<!-- FAB -->
+<button class="fab" id="fabAdd">+</button>
+
+<!-- ===== MODAL: Add/Edit Vocabulary ===== -->
+<div class="overlay" id="formOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="formTitle">+ Tambah Vocabulary</h3>
+      <button class="icon-btn" data-close="formOverlay">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>Bahasa <span class="req">*</span></label>
+        <div class="langpick">
+          <button type="button" class="sel-en active" id="pickEn" data-lang="english">🇬🇧 English</button>
+          <button type="button" class="sel-ar" id="pickAr" data-lang="arabic">🇸🇦 Arabic</button>
+        </div>
+      </div>
+      <div class="field" id="fieldWord">
+        <label>Word <span class="req">*</span></label>
+        <input id="inpWord" placeholder="cth: achieve">
+        <div class="field-error">Silakan lengkapi vocabulary terlebih dahulu.</div>
+      </div>
+      <div class="field" id="fieldMeaning">
+        <label>Arti Bahasa Indonesia <span class="req">*</span></label>
+        <input id="inpMeaning" placeholder="cth: mencapai">
+        <div class="field-error">Silakan lengkapi vocabulary terlebih dahulu.</div>
+      </div>
+      <div class="field">
+        <label>Pronunciation / Cara Baca <span style="font-weight:500;">(opsional)</span></label>
+        <input id="inpPron" placeholder="cth: uh-cheev">
+      </div>
+      <div class="field">
+        <label>Contoh Kalimat <span style="font-weight:500;">(opsional)</span></label>
+        <textarea id="inpExample" placeholder="cth: I want to achieve my goals."></textarea>
+      </div>
+      <div class="field">
+        <label>Terjemahan Contoh Kalimat <span style="font-weight:500;">(opsional)</span></label>
+        <textarea id="inpExampleTr" placeholder="cth: Saya ingin mencapai tujuan saya."></textarea>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Kategori</label>
+          <select id="inpCategory"></select>
+        </div>
+        <div class="field">
+          <label>Level</label>
+          <select id="inpLevel"></select>
+        </div>
+      </div>
+      <div class="field" id="customCatWrap" style="display:none;">
+        <label>Nama Kategori Baru</label>
+        <input id="inpCustomCat" placeholder="cth: Idiom">
+      </div>
+      <div class="form-footer">
+        <button class="btn btn-outline" id="cancelVocabBtn">Batal</button>
+        <button class="btn btn-primary" id="saveVocabBtn">💾 Simpan Vocabulary</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: Detail ===== -->
+<div class="overlay" id="detailOverlay">
+  <div class="modal" id="detailModalBody"></div>
+</div>
+
+<!-- ===== MODAL: Confirm (generic) ===== -->
+<div class="overlay" id="confirmOverlay">
+  <div class="modal confirm-modal">
+    <div class="ic" id="confirmIcon">⚠️</div>
+    <h3 id="confirmTitle">Yakin?</h3>
+    <p id="confirmText">Apakah kamu yakin?</p>
+    <div class="confirm-actions">
+      <button class="btn btn-outline" id="confirmCancelBtn">Batal</button>
+      <button class="btn btn-danger" id="confirmOkBtn">Ya, Lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   STORAGE LAYER
+============================================================ */
+const LS_KEYS = {
+  vocab: 'vocabularyData',
+  history: 'quizHistory',
+  settings: 'settings',
+  quizStats: 'quizStatistics',
+  sentences: 'savedSentences'
+};
+
+function loadJSON(key, fallback){
+  try{
+    const raw = localStorage.getItem(key);
+    if(!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    return parsed === null || parsed === undefined ? fallback : parsed;
+  }catch(e){ return fallback; }
+}
+function saveJSON(key, val){
+  try{ localStorage.setItem(key, JSON.stringify(val)); }
+  catch(e){ showToast('Gagal menyimpan data ke localStorage.', 'err'); }
+}
+
+let VOCAB = loadJSON(LS_KEYS.vocab, []);
+let HISTORY = loadJSON(LS_KEYS.history, []);
+let SETTINGS = loadJSON(LS_KEYS.settings, { theme:'light', customCategories:[] });
+let QSTATS = loadJSON(LS_KEYS.quizStats, { totalQuiz:0, totalCorrect:0, totalWrong:0 });
+let SENTENCES = loadJSON(LS_KEYS.sentences, []); // additive key; older saves without it default to [] automatically
+
+function persistVocab(){ saveJSON(LS_KEYS.vocab, VOCAB); }
+function persistHistory(){ saveJSON(LS_KEYS.history, HISTORY); }
+function persistSettings(){ saveJSON(LS_KEYS.settings, SETTINGS); }
+function persistQStats(){ saveJSON(LS_KEYS.quizStats, QSTATS); }
+function persistSentences(){ saveJSON(LS_KEYS.sentences, SENTENCES); }
+
+function uid(){ return 'v_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,8); }
+
+/* ============================================================
+   CONSTANTS
+============================================================ */
+const BASE_CATEGORIES = ['Daily','Academic','Work','Travel',"Qur'an",'Arabic','English','Business','General','Other'];
+const LEVELS_EN = ['A1','A2','B1','B2','C1','C2'];
+const LEVELS_AR = ['Beginner','Intermediate','Advanced'];
+
+function allCategories(){
+  const custom = SETTINGS.customCategories || [];
+  return [...BASE_CATEGORIES.filter(c=>c!=='Other'), ...custom, 'Other'];
+}
+
+/* ============================================================
+   TOAST
+============================================================ */
+function showToast(msg, type){
+  const wrap = document.getElementById('toastWrap');
+  const el = document.createElement('div');
+  el.className = 'toast' + (type==='err' ? ' err' : type==='ok' ? ' ok' : '');
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(()=>{
+    el.style.transition = 'opacity .3s ease, transform .3s ease';
+    el.style.opacity = '0'; el.style.transform = 'translateY(-8px)';
+    setTimeout(()=>el.remove(), 300);
+  }, 2600);
+}
+
+/* ============================================================
+   CONFIRM MODAL (generic, promise-based)
+============================================================ */
+let confirmResolver = null;
+function askConfirm({title, text, okLabel, icon}){
+  document.getElementById('confirmTitle').textContent = title || 'Yakin?';
+  document.getElementById('confirmText').textContent = text || 'Apakah kamu yakin ingin melanjutkan?';
+  document.getElementById('confirmOkBtn').textContent = okLabel || 'Ya, Lanjutkan';
+  document.getElementById('confirmIcon').textContent = icon || '⚠️';
+  openOverlay('confirmOverlay');
+  return new Promise(resolve=>{ confirmResolver = resolve; });
+}
+document.getElementById('confirmOkBtn').addEventListener('click', ()=>{
+  closeOverlay('confirmOverlay');
+  if(confirmResolver) confirmResolver(true);
+  confirmResolver = null;
+});
+document.getElementById('confirmCancelBtn').addEventListener('click', ()=>{
+  closeOverlay('confirmOverlay');
+  if(confirmResolver) confirmResolver(false);
+  confirmResolver = null;
+});
+
+/* ============================================================
+   OVERLAY HELPERS
+============================================================ */
+function openOverlay(id){ document.getElementById(id).classList.add('open'); }
+function closeOverlay(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('[data-close]').forEach(btn=>{
+  btn.addEventListener('click', ()=>closeOverlay(btn.dataset.close));
+});
+document.querySelectorAll('.overlay').forEach(ov=>{
+  ov.addEventListener('click', e=>{ if(e.target === ov) closeOverlay(ov.id); });
+});
+
+/* ============================================================
+   NAVIGATION
+============================================================ */
+const NAV_ITEMS = [
+  {id:'dashboard', ic:'🏠', label:'Dashboard'},
+  {id:'vocab', ic:'📚', label:'Vocabulary'},
+  {id:'add', ic:'➕', label:'Tambah'},
+  {id:'sentence', ic:'✍️', label:'Sentence'},
+  {id:'quiz', ic:'🧠', label:'Quiz'},
+  {id:'flash-setup', ic:'🃏', label:'Flashcard'},
+  {id:'review', ic:'📅', label:'Review'},
+  {id:'progress', ic:'📊', label:'Progress'},
+  {id:'settings', ic:'⚙️', label:'Settings'},
+];
+const TITLES = {dashboard:'📚 Bank Vocabulary', vocab:'📚 My Vocabulary', add:'➕ Tambah Vocabulary', sentence:'✍️ Create a Sentence', quiz:'🧠 Quiz', 'quiz-play':'🧠 Quiz', 'quiz-result':'🎉 Hasil Quiz', 'flash-setup':'🃏 Flashcard', 'flash-play':'🃏 Flashcard', review:'📅 Review', progress:'📊 Progress', settings:'⚙️ Settings'};
+
+function buildNav(){
+  const side = document.getElementById('sideNav');
+  const bottom = document.getElementById('bottomNav');
+  side.innerHTML = ''; bottom.innerHTML = '';
+  NAV_ITEMS.forEach(item=>{
+    const b1 = document.createElement('button');
+    b1.className = 'navlink'; b1.dataset.nav = item.id;
+    b1.innerHTML = `<span class="ic">${item.ic}</span><span>${item.label}</span>`;
+    side.appendChild(b1);
+    const b2 = document.createElement('button');
+    b2.className = 'bn-item'; b2.dataset.nav = item.id;
+    b2.innerHTML = `<span class="ic">${item.ic}</span><span>${item.label}</span>`;
+    bottom.appendChild(b2);
+  });
+}
+buildNav();
+
+let currentView = 'dashboard';
+function navigateTo(view){
+  // "add" is a modal overlay, not a page section — open it directly and keep
+  // the underlying page/nav state untouched. (Fix: previously this tried to
+  // find a non-existent #view-add element and threw, which silently aborted
+  // navigateTo() before openAddForm() ever ran — that was the root cause of
+  // "tombol Tambah Vocabulary tidak membuka form".)
+  if(view === 'add'){ openAddForm(); return; }
+
+  const target = document.getElementById('view-'+view);
+  if(!target){ console.warn('navigateTo: unknown view', view); return; }
+
+  currentView = view;
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  target.classList.add('active');
+  document.querySelectorAll('.navlink, .bn-item').forEach(b=>{
+    b.classList.toggle('active', b.dataset.nav === view || (view==='quiz-play'&&b.dataset.nav==='quiz') || (view==='quiz-result'&&b.dataset.nav==='quiz') || (view==='flash-play'&&b.dataset.nav==='flash-setup'));
+  });
+  document.getElementById('topbarTitle').textContent = TITLES[view] || 'Bank Vocabulary';
+  window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+
+  if(view === 'dashboard') renderDashboard();
+  if(view === 'vocab') renderVocabPage();
+  if(view === 'sentence') renderSentencePage();
+  if(view === 'review') renderReviewPage();
+  if(view === 'progress') renderProgressPage();
+}
+document.addEventListener('click', e=>{
+  const navBtn = e.target.closest('[data-nav]');
+  if(navBtn){ navigateTo(navBtn.dataset.nav); }
+});
+document.getElementById('fabAdd').addEventListener('click', ()=>navigateTo('add'));
+
+/* ============================================================
+   THEME
+============================================================ */
+function applyTheme(){
+  document.documentElement.dataset.theme = SETTINGS.theme;
+  document.getElementById('themeSwitch').classList.toggle('on', SETTINGS.theme==='dark');
+  document.getElementById('topThemeBtn').textContent = SETTINGS.theme==='dark' ? '☀️' : '🌙';
+}
+function toggleTheme(){
+  SETTINGS.theme = SETTINGS.theme === 'dark' ? 'light' : 'dark';
+  persistSettings(); applyTheme();
+}
+document.getElementById('themeSwitch').addEventListener('click', toggleTheme);
+document.getElementById('topThemeBtn').addEventListener('click', toggleTheme);
+applyTheme();
+
+/* ============================================================
+   HELPERS: language / status labels
+============================================================ */
+function flagChip(lang){ return lang==='english' ? '🇬🇧 English' : '🇸🇦 Arabic'; }
+function statusLabel(s){ return s==='baru' ? '🔴 Baru' : s==='sedang' ? '🟡 Sedang Dipelajari' : '🟢 Dikuasai'; }
+function normText(s){ return (s||'').trim().toLowerCase(); }
+function fmtDate(ts){
+  const d = new Date(ts);
+  const today = new Date(); const yest = new Date(); yest.setDate(today.getDate()-1);
+  const sameDay = (a,b)=> a.toDateString()===b.toDateString();
+  if(sameDay(d, today)) return 'Hari ini, ' + d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  if(sameDay(d, yest)) return 'Kemarin, ' + d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  return d.toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
+}
+function accuracy(item){
+  const t = item.quizCorrect + item.quizWrong;
+  if(t===0) return null;
+  return Math.round((item.quizCorrect/t)*100);
+}
+function needsReview(item){
+  return item.quizWrong >= 3 || (item.quizWrong > item.quizCorrect && item.quizWrong > 0);
+}
+
+/* ============================================================
+   VOCAB CRUD
+============================================================ */
+function findDuplicate(language, word, excludeId){
+  const w = normText(word);
+  return VOCAB.find(v => v.language===language && normText(v.word)===w && v.id!==excludeId);
+}
+
+function addOrUpdateVocab(data, editId){
+  const now = Date.now();
+  if(editId){
+    const idx = VOCAB.findIndex(v=>v.id===editId);
+    if(idx===-1) return;
+    VOCAB[idx] = {...VOCAB[idx], ...data, updatedAt: now};
+  } else {
+    VOCAB.push({
+      id: uid(),
+      language: data.language,
+      word: data.word,
+      meaning: data.meaning,
+      pronunciation: data.pronunciation || '',
+      example: data.example || '',
+      exampleTranslation: data.exampleTranslation || '',
+      category: data.category,
+      level: data.level,
+      status: 'baru',
+      createdAt: now,
+      updatedAt: now,
+      quizCorrect: 0,
+      quizWrong: 0,
+      lastReviewed: null
+    });
+  }
+  persistVocab();
+}
+
+function deleteVocab(id){
+  VOCAB = VOCAB.filter(v=>v.id!==id);
+  persistVocab();
+  selectedForSentence.delete(id);
+}
+
+function setStatus(id, status){
+  const v = VOCAB.find(x=>x.id===id);
+  if(!v) return;
+  v.status = status; v.updatedAt = Date.now();
+  persistVocab();
+}
+
+/* ============================================================
+   DASHBOARD
+============================================================ */
+function computeStats(){
+  const total = VOCAB.length;
+  const en = VOCAB.filter(v=>v.language==='english').length;
+  const ar = VOCAB.filter(v=>v.language==='arabic').length;
+  const dikuasai = VOCAB.filter(v=>v.status==='dikuasai').length;
+  const sedang = VOCAB.filter(v=>v.status==='sedang').length;
+  const baru = VOCAB.filter(v=>v.status==='baru').length;
+  const totalAnswers = QSTATS.totalCorrect + QSTATS.totalWrong;
+  const acc = totalAnswers>0 ? Math.round((QSTATS.totalCorrect/totalAnswers)*100) : 0;
+  return {total, en, ar, dikuasai, sedang, baru, totalQuiz:QSTATS.totalQuiz, totalCorrect:QSTATS.totalCorrect, totalWrong:QSTATS.totalWrong, acc};
+}
+
+function renderDashboard(){
+  const s = computeStats();
+  document.getElementById('dashStats').innerHTML = `
+    <div class="stat-card"><div class="lbl">📚 Total Vocabulary</div><div class="num">${s.total}</div></div>
+    <div class="stat-card"><div class="lbl">🇬🇧 English</div><div class="num" style="color:var(--en)">${s.en}</div></div>
+    <div class="stat-card"><div class="lbl">🇸🇦 Arabic</div><div class="num" style="color:var(--ar)">${s.ar}</div></div>
+    <div class="stat-card"><div class="lbl">🧠 Dipinjam untuk Quiz</div><div class="num">${s.totalQuiz}</div></div>
+    <div class="stat-card"><div class="lbl">🟢 Vocabulary Dikuasai</div><div class="num" style="color:var(--success)">${s.dikuasai}</div></div>
+  `;
+
+  // Recent vocab
+  const sorted = [...VOCAB].sort((a,b)=>b.createdAt-a.createdAt).slice(0,8);
+  const recentEl = document.getElementById('recentList');
+  if(sorted.length===0){
+    recentEl.innerHTML = emptyState('📭','Belum ada vocabulary','Mulai tambahkan kata pertamamu.');
+  } else {
+    recentEl.innerHTML = sorted.map(v=>`
+      <div class="review-card-row" style="border:none; border-bottom:1px solid var(--border); border-radius:0; margin:0;" data-open-detail="${v.id}">
+        <span class="flagchip ${v.language==='english'?'en':'ar'}" style="flex-shrink:0;">${v.language==='english'?'🇬🇧':'🇸🇦'}</span>
+        <div style="flex:1; min-width:0;">
+          <div class="word" style="${v.language==='arabic'?'font-family:var(--font-ar);':''}">${escapeHtml(v.word)}</div>
+          <div class="sub">${escapeHtml(v.meaning)} · ${fmtDate(v.createdAt)}</div>
+        </div>
+        <span class="statusdot ${v.status}"></span>
+      </div>
+    `).join('');
+  }
+
+  // Review today preview (top 5)
+  const revList = buildDailyReviewList().slice(0,5);
+  const revEl = document.getElementById('dashReview');
+  if(revList.length===0){
+    revEl.innerHTML = emptyState('🎉','Semua sudah direview!','Tidak ada vocabulary yang perlu direview hari ini.');
+  } else {
+    revEl.innerHTML = revList.map(v=>`
+      <div class="review-card-row" style="border:none; border-bottom:1px solid var(--border); border-radius:0; margin:0;" data-open-detail="${v.id}">
+        <span class="flagchip ${v.language==='english'?'en':'ar'}">${v.language==='english'?'🇬🇧':'🇸🇦'}</span>
+        <div style="flex:1; min-width:0;">
+          <div class="word" style="${v.language==='arabic'?'font-family:var(--font-ar);':''}">${escapeHtml(v.word)}</div>
+          <div class="sub">${statusLabel(v.status)}</div>
+        </div>
+        ${needsReview(v) ? '<span class="warn-tag">⚠️ Review</span>' : ''}
+      </div>
+    `).join('');
+  }
+}
+
+function emptyState(ic, title, sub){
+  return `<div class="empty"><div class="ic">${ic}</div><b>${title}</b><span>${sub}</span></div>`;
+}
+function escapeHtml(s){
+  return (s===undefined||s===null) ? '' : String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ============================================================
+   DAILY REVIEW LIST BUILDER
+============================================================ */
+function buildDailyReviewList(){
+  const oftenWrong = VOCAB.filter(needsReview);
+  const baru = VOCAB.filter(v=>v.status==='baru' && !needsReview(v));
+  const sedang = VOCAB.filter(v=>v.status==='sedang' && !needsReview(v));
+  const seen = new Set();
+  const out = [];
+  [...oftenWrong, ...baru, ...sedang].forEach(v=>{
+    if(!seen.has(v.id)){ seen.add(v.id); out.push(v); }
+  });
+  return out;
+}
+
+/* ============================================================
+   VOCAB LIST PAGE
+============================================================ */
+let vFilters = { lang:'all', cat:'all', level:'all', status:'all', q:'' };
+let selectedForSentence = new Set();
+
+function updateSelectionBar(){
+  const bar = document.getElementById('selectionBar');
+  const n = selectedForSentence.size;
+  document.getElementById('selectionCount').textContent = `${n} dipilih`;
+  bar.classList.toggle('show', n > 0);
+  document.getElementById('fabAdd').classList.toggle('hide-for-selection', n > 0);
+}
+document.addEventListener('change', e=>{
+  const cb = e.target.closest('[data-select-vocab]');
+  if(!cb) return;
+  const id = cb.dataset.selectVocab;
+  if(cb.checked) selectedForSentence.add(id); else selectedForSentence.delete(id);
+  updateSelectionBar();
+  const card = cb.closest('.vcard');
+  if(card) card.classList.toggle('checked', cb.checked);
+});
+document.getElementById('selectionClearBtn').addEventListener('click', ()=>{
+  selectedForSentence.clear();
+  updateSelectionBar();
+  if(currentView==='vocab') renderVocabList();
+});
+document.getElementById('selectionGoBtn').addEventListener('click', ()=>{
+  navigateTo('sentence');
+});
+
+function populateFilterSelects(){
+  const catSel = document.getElementById('catFilter');
+  const cur = catSel.value;
+  catSel.innerHTML = '<option value="all">Semua Kategori</option>' + allCategories().map(c=>`<option value="${c}">${c}</option>`).join('');
+  catSel.value = cur || 'all';
+
+  const lvlSel = document.getElementById('levelFilter');
+  const curLvl = lvlSel.value;
+  const lvls = [...new Set([...LEVELS_EN, ...LEVELS_AR])];
+  lvlSel.innerHTML = '<option value="all">Semua Level</option>' + lvls.map(l=>`<option value="${l}">${l}</option>`).join('');
+  lvlSel.value = curLvl || 'all';
+}
+
+function renderVocabPage(){
+  populateFilterSelects();
+  renderVocabList();
+  updateSelectionBar();
+}
+
+function getFilteredVocab(){
+  return VOCAB.filter(v=>{
+    if(vFilters.lang!=='all' && v.language!==vFilters.lang) return false;
+    if(vFilters.cat!=='all' && v.category!==vFilters.cat) return false;
+    if(vFilters.level!=='all' && v.level!==vFilters.level) return false;
+    if(vFilters.status!=='all' && v.status!==vFilters.status) return false;
+    if(vFilters.q){
+      const q = vFilters.q;
+      const hay = [v.word, v.meaning, v.example, v.exampleTranslation, v.category].join(' ').toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  }).sort((a,b)=>b.createdAt-a.createdAt);
+}
+
+function renderVocabList(){
+  const list = getFilteredVocab();
+  document.getElementById('vocabCount').textContent = `${list.length} dari ${VOCAB.length} vocabulary`;
+  const grid = document.getElementById('vocabGrid');
+  if(list.length===0){
+    grid.innerHTML = '';
+    grid.style.display = 'block';
+    grid.innerHTML = emptyState('🔍','Tidak ditemukan','Coba ubah kata kunci pencarian atau filter.');
+    return;
+  }
+  grid.style.display = 'grid';
+  grid.innerHTML = list.map(v=>`
+    <div class="vcard lang-${v.language} has-check" data-open-detail="${v.id}">
+      <input type="checkbox" class="vcard-check" data-select-vocab="${v.id}" ${selectedForSentence.has(v.id)?'checked':''} title="Pilih untuk Create a Sentence">
+      <div class="vcard-top">
+        <span class="flagchip ${v.language==='english'?'en':'ar'}">${v.language==='english'?'🇬🇧 EN':'🇸🇦 AR'}</span>
+        <span class="statusdot ${v.status}" title="${statusLabel(v.status)}"></span>
+      </div>
+      <div class="word ${v.language==='arabic'?'ar-text':''}">${escapeHtml(v.word)}</div>
+      <div class="meaning">${escapeHtml(v.meaning)}</div>
+      <div class="metarow">
+        <span class="tagchip">${v.level}</span>
+        <span class="tagchip">${v.category}</span>
+        ${needsReview(v) ? '<span class="tagchip" style="background:var(--warn-tint); color:var(--warn); border-color:transparent;">⚠️ Review</span>' : ''}
+      </div>
+      <div class="vcard-actions">
+        <button type="button" class="btn btn-outline btn-sm" data-detail="${v.id}">Detail</button>
+        <button type="button" class="btn btn-outline btn-sm" data-edit="${v.id}">✏️ Edit</button>
+        <button type="button" class="btn btn-danger btn-sm" data-delete="${v.id}">🗑️</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+document.getElementById('searchInput').addEventListener('input', e=>{
+  vFilters.q = e.target.value.trim().toLowerCase();
+  renderVocabList();
+});
+document.getElementById('langSeg').addEventListener('click', e=>{
+  const btn = e.target.closest('button'); if(!btn) return;
+  document.querySelectorAll('#langSeg button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  vFilters.lang = btn.dataset.lang;
+  renderVocabList();
+});
+document.getElementById('catFilter').addEventListener('change', e=>{ vFilters.cat = e.target.value; renderVocabList(); });
+document.getElementById('levelFilter').addEventListener('change', e=>{ vFilters.level = e.target.value; renderVocabList(); });
+document.getElementById('statusFilter').addEventListener('change', e=>{ vFilters.status = e.target.value; renderVocabList(); });
+
+/* Card / row click delegation for detail, edit, delete */
+document.addEventListener('click', async (e)=>{
+  const delBtn = e.target.closest('[data-delete]');
+  if(delBtn){
+    e.stopPropagation();
+    const id = delBtn.dataset.delete;
+    const v = VOCAB.find(x=>x.id===id);
+    if(!v) return;
+    const ok = await askConfirm({title:'Hapus Vocabulary?', text:`Apakah kamu yakin ingin menghapus "${v.word}"? Tindakan ini tidak bisa dibatalkan.`, okLabel:'🗑️ Hapus', icon:'🗑️'});
+    if(ok){
+      deleteVocab(id);
+      showToast('✓ Vocabulary dihapus', 'ok');
+      renderVocabList(); renderDashboard();
+      if(document.getElementById('detailOverlay').classList.contains('open')) closeOverlay('detailOverlay');
+    }
+    return;
+  }
+  const editBtn = e.target.closest('[data-edit]');
+  if(editBtn){ e.stopPropagation(); openEditForm(editBtn.dataset.edit); return; }
+
+  const detailBtn = e.target.closest('[data-detail]');
+  if(detailBtn){ e.stopPropagation(); openDetail(detailBtn.dataset.detail); return; }
+
+  const openRow = e.target.closest('[data-open-detail]');
+  if(openRow && !e.target.closest('button, input, label, select, textarea')){ openDetail(openRow.dataset.openDetail); return; }
+});
+
+/* ============================================================
+   ADD / EDIT FORM
+============================================================ */
+let editingId = null;
+let pendingLang = 'english';
+let pendingForceAdd = false;
+
+function populateCategorySelect(){
+  const sel = document.getElementById('inpCategory');
+  sel.innerHTML = allCategories().map(c=>`<option value="${c}">${c}</option>`).join('');
+}
+function populateLevelSelect(lang){
+  const sel = document.getElementById('inpLevel');
+  const levels = lang==='english' ? LEVELS_EN : LEVELS_AR;
+  sel.innerHTML = levels.map(l=>`<option value="${l}">${l}</option>`).join('');
+}
+function setFormLang(lang){
+  pendingLang = lang;
+  document.getElementById('pickEn').classList.toggle('active', lang==='english');
+  document.getElementById('pickAr').classList.toggle('active', lang==='arabic');
+  document.getElementById('inpWord').placeholder = lang==='english' ? 'cth: achieve' : 'cth: مُجْتَهِدٌ';
+  document.getElementById('inpPron').placeholder = lang==='english' ? 'cth: uh-cheev' : 'cth: mujtahidun';
+  document.getElementById('inpExample').placeholder = lang==='english' ? 'cth: I want to achieve my goals.' : 'cth: الطالبُ مُجْتَهِدٌ في دراستِهِ.';
+  populateLevelSelect(lang);
+}
+document.getElementById('pickEn').addEventListener('click', ()=>setFormLang('english'));
+document.getElementById('pickAr').addEventListener('click', ()=>setFormLang('arabic'));
+
+document.getElementById('inpCategory').addEventListener('change', e=>{
+  document.getElementById('customCatWrap').style.display = e.target.value==='Other' ? 'block' : 'none';
+});
+
+function resetForm(){
+  editingId = null; pendingForceAdd = false;
+  document.getElementById('formTitle').textContent = '+ Tambah Vocabulary';
+  document.getElementById('inpWord').value = '';
+  document.getElementById('inpMeaning').value = '';
+  document.getElementById('inpPron').value = '';
+  document.getElementById('inpExample').value = '';
+  document.getElementById('inpExampleTr').value = '';
+  document.getElementById('inpCustomCat').value = '';
+  document.getElementById('customCatWrap').style.display = 'none';
+  document.getElementById('fieldWord').classList.remove('err');
+  document.getElementById('fieldMeaning').classList.remove('err');
+  populateCategorySelect();
+  setFormLang('english');
+  document.getElementById('inpCategory').value = 'Daily';
+}
+
+function openAddForm(){
+  resetForm();
+  openOverlay('formOverlay');
+}
+function openEditForm(id){
+  const v = VOCAB.find(x=>x.id===id);
+  if(!v) return;
+  resetForm();
+  editingId = id;
+  document.getElementById('formTitle').textContent = '✏️ Edit Vocabulary';
+  setFormLang(v.language);
+  document.getElementById('inpWord').value = v.word;
+  document.getElementById('inpMeaning').value = v.meaning;
+  document.getElementById('inpPron').value = v.pronunciation || '';
+  document.getElementById('inpExample').value = v.example || '';
+  document.getElementById('inpExampleTr').value = v.exampleTranslation || '';
+  populateCategorySelect();
+  if(allCategories().includes(v.category)) document.getElementById('inpCategory').value = v.category;
+  document.getElementById('inpLevel').value = v.level;
+  openOverlay('formOverlay');
+}
+
+async function saveVocabForm(){
+  const word = document.getElementById('inpWord').value.trim();
+  const meaning = document.getElementById('inpMeaning').value.trim();
+  let category = document.getElementById('inpCategory').value;
+  const level = document.getElementById('inpLevel').value;
+  const pronunciation = document.getElementById('inpPron').value.trim();
+  const example = document.getElementById('inpExample').value.trim();
+  const exampleTranslation = document.getElementById('inpExampleTr').value.trim();
+
+  let hasErr = false;
+  document.getElementById('fieldWord').classList.toggle('err', !word);
+  document.getElementById('fieldMeaning').classList.toggle('err', !meaning);
+  if(!word || !meaning) hasErr = true;
+
+  if(hasErr){
+    showToast('Silakan lengkapi vocabulary terlebih dahulu.', 'err');
+    return;
+  }
+
+  if(category==='Other'){
+    const custom = document.getElementById('inpCustomCat').value.trim();
+    if(custom){
+      category = custom;
+      if(!SETTINGS.customCategories) SETTINGS.customCategories = [];
+      if(!SETTINGS.customCategories.includes(custom)){
+        SETTINGS.customCategories.push(custom);
+        persistSettings();
+      }
+    }
+  }
+
+  const dup = findDuplicate(pendingLang, word, editingId);
+  if(dup && !pendingForceAdd){
+    const ok = await askConfirm({
+      title:'Vocabulary Sudah Ada',
+      text:`"${word}" sudah ada di ${flagChip(pendingLang)}. Tetap tambahkan sebagai entri baru?`,
+      okLabel:'Tetap Tambahkan', icon:'⚠️'
+    });
+    if(!ok){ return; }
+    pendingForceAdd = true;
+  }
+
+  addOrUpdateVocab({language:pendingLang, word, meaning, pronunciation, example, exampleTranslation, category, level}, editingId);
+  closeOverlay('formOverlay');
+  showToast(editingId ? '✓ Vocabulary diperbarui' : '✓ Vocabulary berhasil ditambahkan', 'ok');
+  editingId = null;
+  renderDashboard();
+  if(currentView==='vocab') renderVocabPage();
+  if(document.getElementById('detailOverlay').classList.contains('open')) closeOverlay('detailOverlay');
+}
+document.getElementById('saveVocabBtn').addEventListener('click', saveVocabForm);
+document.getElementById('cancelVocabBtn').addEventListener('click', ()=>closeOverlay('formOverlay'));
+
+/* ============================================================
+   DETAIL MODAL
+============================================================ */
+function openDetail(id){
+  const v = VOCAB.find(x=>x.id===id);
+  if(!v) return;
+  const acc = accuracy(v);
+  const html = `
+    <div class="modal-head">
+      <h3>Detail Vocabulary</h3>
+      <button class="icon-btn" data-close="detailOverlay">✕</button>
+    </div>
+    <div class="detail-head">
+      <span class="flagchip ${v.language==='english'?'en':'ar'}">${flagChip(v.language)}</span>
+      <div class="word ${v.language==='arabic'?'ar-text':''}">${escapeHtml(v.word)}</div>
+      ${v.pronunciation ? `<div class="pron">${escapeHtml(v.pronunciation)}</div>` : ''}
+    </div>
+    <div class="detail-grid">
+      <div class="dbox"><div class="k">Arti</div><div class="v">${escapeHtml(v.meaning)}</div></div>
+      <div class="dbox"><div class="k">Level</div><div class="v">${v.level}</div></div>
+      <div class="dbox"><div class="k">Category</div><div class="v">${v.category}</div></div>
+      <div class="dbox"><div class="k">Ditambahkan</div><div class="v" style="font-size:12px;">${fmtDate(v.createdAt)}</div></div>
+    </div>
+    ${v.example ? `
+    <div class="example-block">
+      <div class="ex ${v.language==='arabic'?'ar-text':''}">${escapeHtml(v.example)}</div>
+      ${v.exampleTranslation ? `<div class="tr">${escapeHtml(v.exampleTranslation)}</div>` : ''}
+    </div>` : ''}
+    <div class="status-row">
+      <span class="lbl">Status:</span>
+      <button class="status-btn baru ${v.status==='baru'?'on':''}" data-setstatus="baru" data-id="${v.id}">🔴 Baru</button>
+      <button class="status-btn sedang ${v.status==='sedang'?'on':''}" data-setstatus="sedang" data-id="${v.id}">🟡 Sedang Dipelajari</button>
+      <button class="status-btn dikuasai ${v.status==='dikuasai'?'on':''}" data-setstatus="dikuasai" data-id="${v.id}">🟢 Dikuasai</button>
+    </div>
+    <div class="stat-mini">
+      <span>Total Quiz: <b>${v.quizCorrect + v.quizWrong}</b></span>
+      <span>Benar: <b style="color:var(--success)">${v.quizCorrect}</b></span>
+      <span>Salah: <b style="color:var(--danger)">${v.quizWrong}</b></span>
+      ${acc!==null ? `<span>Accuracy: <b>${acc}%</b></span>` : ''}
+      ${needsReview(v) ? '<span class="warn-tag">⚠️ Perlu Review</span>' : ''}
+    </div>
+    <div class="detail-actions">
+      <button class="btn btn-outline" data-edit="${v.id}">✏️ Edit</button>
+      <button class="btn btn-danger" data-delete="${v.id}">🗑️ Hapus</button>
+    </div>
+  `;
+  document.getElementById('detailModalBody').innerHTML = html;
+  openOverlay('detailOverlay');
+}
+document.addEventListener('click', e=>{
+  const sBtn = e.target.closest('[data-setstatus]');
+  if(sBtn){
+    setStatus(sBtn.dataset.id, sBtn.dataset.setstatus);
+    showToast('✓ Status diperbarui', 'ok');
+    openDetail(sBtn.dataset.id);
+    renderDashboard();
+    if(currentView==='vocab') renderVocabList();
+  }
+});
+/* close detail before edit opens */
+document.getElementById('detailModalBody').addEventListener('click', e=>{
+  if(e.target.closest('[data-edit]')) closeOverlay('detailOverlay');
+});
+
+/* ============================================================
+   QUIZ ENGINE
+============================================================ */
+let quizLang = 'all', quizCount = '5', quizMode = 'normal';
+let quizPoolOverride = null; // used by "review needed" quick actions
+
+function bindOptGroup(containerId, onSelect){
+  document.getElementById(containerId).addEventListener('click', e=>{
+    const btn = e.target.closest('.opt-pill'); if(!btn) return;
+    document.querySelectorAll(`#${containerId} .opt-pill`).forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    onSelect(btn.dataset.val);
+  });
+}
+bindOptGroup('quizLangOpts', v=>quizLang=v);
+bindOptGroup('quizCountOpts', v=>quizCount=v);
+bindOptGroup('quizModeOpts', v=>quizMode=v);
+
+function shuffle(arr){
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+function getQuizPool(lang, mode){
+  let pool = quizPoolOverride ? quizPoolOverride : VOCAB.slice();
+  if(lang!=='all') pool = pool.filter(v=>v.language===lang);
+  if(mode==='review') pool = pool.filter(v=>v.status!=='dikuasai');
+  return pool;
+}
+
+document.getElementById('startQuizBtn').addEventListener('click', ()=>{
+  quizPoolOverride = null;
+  startQuiz(quizLang, quizCount, quizMode);
+});
+
+function startQuiz(lang, count, mode){
+  const pool = getQuizPool(lang, mode);
+  const warnEl = document.getElementById('quizWarn');
+  if(pool.length < 2){
+    warnEl.style.display = 'block';
+    warnEl.textContent = 'Vocabulary belum cukup untuk memulai quiz. Tambahkan minimal 2 vocabulary terlebih dahulu.';
+    return;
+  }
+  warnEl.style.display = 'none';
+  const n = count==='all' ? pool.length : Math.min(parseInt(count,10), pool.length);
+  const questionVocab = shuffle(pool).slice(0, n);
+  quizState = {
+    questions: questionVocab.map(v=>({
+      vocab: v,
+      type: Math.random() < 0.5 ? 'meaning' : 'word' // 'meaning'= word->arti ; 'word' = arti->word
+    })),
+    index: 0,
+    correct: 0,
+    wrong: 0,
+    answers: []
+  };
+  navigateTo('quiz-play');
+  renderQuizQuestion();
+}
+
+let quizState = null;
+
+function buildDistractors(correctItem, questionType, count){
+  // distractor pool: prefer same language, fallback to any language
+  const sameLang = VOCAB.filter(v=>v.language===correctItem.language && v.id!==correctItem.id);
+  const otherLang = VOCAB.filter(v=>v.language!==correctItem.language && v.id!==correctItem.id);
+  const pool = shuffle([...sameLang, ...otherLang]);
+  const seenTexts = new Set([questionType==='meaning' ? normText(correctItem.meaning) : normText(correctItem.word)]);
+  const out = [];
+  for(const v of pool){
+    const text = questionType==='meaning' ? v.meaning : v.word;
+    if(!text) continue;
+    const key = normText(text);
+    if(seenTexts.has(key)) continue;
+    seenTexts.add(key);
+    out.push(text);
+    if(out.length >= count) break;
+  }
+  return out;
+}
+
+function renderQuizQuestion(){
+  const q = quizState.questions[quizState.index];
+  const v = q.vocab;
+  document.getElementById('quizIndexLabel').textContent = `Soal ${quizState.index+1}/${quizState.questions.length}`;
+  document.getElementById('quizScoreLabel').textContent = `✅ ${quizState.correct}   ❌ ${quizState.wrong}`;
+  document.getElementById('quizProgBar').style.width = `${(quizState.index/quizState.questions.length)*100}%`;
+
+  const promptEl = document.getElementById('quizPrompt');
+  const tagEl = document.getElementById('quizQTag');
+  let correctAnswer;
+  if(q.type === 'meaning'){
+    tagEl.textContent = 'Apa artinya?';
+    promptEl.textContent = v.word;
+    promptEl.className = 'prompt' + (v.language==='arabic' ? ' ar-text' : '');
+    correctAnswer = v.meaning;
+  } else {
+    tagEl.textContent = v.language==='arabic' ? 'Apa Bahasa Arabnya?' : 'Apa Bahasa Inggrisnya?';
+    promptEl.textContent = v.meaning;
+    promptEl.className = 'prompt';
+    correctAnswer = v.word;
+  }
+
+  const distractors = buildDistractors(v, q.type, 3);
+  const options = shuffle([correctAnswer, ...distractors]);
+  const letters = ['A','B','C','D'];
+  const optsEl = document.getElementById('quizOpts');
+  optsEl.innerHTML = options.map((opt,i)=>`
+    <button class="quiz-opt ${q.type==='word' && v.language==='arabic' ? 'ar-text' : ''}" data-opt="${escapeHtml(opt)}" data-idx="${i}">
+      <span class="letter">${letters[i]}</span><span>${escapeHtml(opt)}</span>
+    </button>
+  `).join('');
+  document.getElementById('quizFeedback').classList.remove('show','correct','wrong');
+  document.getElementById('quizNextBtn').style.display = 'none';
+
+  const optButtons = optsEl.querySelectorAll('.quiz-opt');
+  optButtons.forEach(btn=>{
+    btn.addEventListener('click', ()=>handleQuizAnswer(btn, options, correctAnswer, v, q));
+  });
+}
+
+function handleQuizAnswer(btn, options, correctAnswer, v, q){
+  const chosen = btn.dataset.opt;
+  const isCorrect = normText(chosen) === normText(correctAnswer);
+  document.querySelectorAll('.quiz-opt').forEach(b=>{
+    b.disabled = true;
+    if(normText(b.dataset.opt) === normText(correctAnswer)) b.classList.add('correct');
+    else if(b === btn) b.classList.add('wrong');
+  });
+  const fb = document.getElementById('quizFeedback');
+  fb.classList.add('show', isCorrect ? 'correct' : 'wrong');
+  fb.textContent = isCorrect ? '🟢 BENAR!' : `🔴 SALAH — Jawaban benar: ${correctAnswer}`;
+
+  if(isCorrect){ quizState.correct++; v.quizCorrect++; } else { quizState.wrong++; v.quizWrong++; }
+  v.lastReviewed = Date.now();
+  quizState.answers.push({vocabId:v.id, word:q.type==='meaning'?v.word:v.meaning, chosen, correctAnswer, isCorrect});
+  document.getElementById('quizScoreLabel').textContent = `✅ ${quizState.correct}   ❌ ${quizState.wrong}`;
+  document.getElementById('quizNextBtn').style.display = 'block';
+  document.getElementById('quizNextBtn').textContent = (quizState.index+1 < quizState.questions.length) ? 'Lanjut →' : 'Lihat Hasil 🎉';
+}
+
+document.getElementById('quizNextBtn').addEventListener('click', ()=>{
+  quizState.index++;
+  if(quizState.index >= quizState.questions.length){
+    finishQuiz();
+  } else {
+    renderQuizQuestion();
+  }
+});
+
+function finishQuiz(){
+  persistVocab();
+  QSTATS.totalQuiz += 1;
+  QSTATS.totalCorrect += quizState.correct;
+  QSTATS.totalWrong += quizState.wrong;
+  persistQStats();
+  HISTORY.unshift({
+    id: uid(), date: Date.now(), total: quizState.questions.length,
+    correct: quizState.correct, wrong: quizState.wrong,
+    answers: quizState.answers
+  });
+  if(HISTORY.length > 200) HISTORY.length = 200;
+  persistHistory();
+
+  const total = quizState.questions.length;
+  const score = total>0 ? Math.round((quizState.correct/total)*100) : 0;
+  document.getElementById('resultScore').textContent = score + '%';
+  document.getElementById('resTotal').textContent = total;
+  document.getElementById('resCorrect').textContent = quizState.correct;
+  document.getElementById('resWrong').textContent = quizState.wrong;
+  document.getElementById('resultList').innerHTML = quizState.answers.map(a=>`
+    <div class="review-item ${a.isCorrect?'right':'wrong'}">
+      <div class="w">${a.isCorrect?'✅':'❌'} ${escapeHtml(a.word)}</div>
+      <div class="a">Jawaban kamu: ${escapeHtml(a.chosen)}${!a.isCorrect ? ' · Jawaban benar: ' + escapeHtml(a.correctAnswer) : ''}</div>
+    </div>
+  `).join('');
+  navigateTo('quiz-result');
+  renderDashboard();
+}
+
+/* ============================================================
+   FLASHCARD ENGINE
+============================================================ */
+let flashLang = 'all', flashMode = 'normal';
+bindOptGroup('flashLangOpts', v=>flashLang=v);
+bindOptGroup('flashModeOpts', v=>flashMode=v);
+
+let flashState = null;
+document.getElementById('startFlashBtn').addEventListener('click', ()=>{
+  quizPoolOverride = null;
+  startFlashcards(flashLang, flashMode);
+});
+
+function startFlashcards(lang, mode){
+  const pool = getQuizPool(lang, mode);
+  const warnEl = document.getElementById('flashWarn');
+  if(pool.length === 0){
+    warnEl.style.display = 'block';
+    warnEl.textContent = 'Belum ada vocabulary yang cocok untuk mode ini.';
+    return;
+  }
+  warnEl.style.display = 'none';
+  flashState = { cards: shuffle(pool), index: 0, flipped:false };
+  navigateTo('flash-play');
+  renderFlashcard();
+}
+
+function renderFlashcard(){
+  const v = flashState.cards[flashState.index];
+  document.getElementById('flashInner').classList.remove('flipped');
+  flashState.flipped = false;
+  document.getElementById('flashFlag').className = 'flagchip ' + (v.language==='english'?'en':'ar');
+  document.getElementById('flashFlag').textContent = flagChip(v.language);
+  const wordEl = document.getElementById('flashWord');
+  wordEl.textContent = v.word;
+  wordEl.className = 'word' + (v.language==='arabic' ? ' ar-text' : '');
+  document.getElementById('flashMeaning').textContent = v.meaning;
+  document.getElementById('flashExample').textContent = v.example ? (v.example + (v.exampleTranslation ? ' — ' + v.exampleTranslation : '')) : '';
+  document.getElementById('flashProgress').textContent = `Kartu ${flashState.index+1} dari ${flashState.cards.length}`;
+}
+document.getElementById('flashCardEl').addEventListener('click', ()=>{
+  const inner = document.getElementById('flashInner');
+  inner.classList.toggle('flipped');
+  flashState.flipped = inner.classList.contains('flipped');
+});
+
+function advanceFlash(remembered){
+  const v = flashState.cards[flashState.index];
+  const order = ['baru','sedang','dikuasai'];
+  if(remembered){
+    const idx = order.indexOf(v.status);
+    v.status = order[Math.min(idx+1, order.length-1)];
+  } else {
+    v.status = v.status==='baru' ? 'baru' : 'sedang';
+  }
+  v.lastReviewed = Date.now();
+  persistVocab();
+
+  flashState.index++;
+  if(flashState.index >= flashState.cards.length){
+    showToast('🎉 Flashcard selesai!', 'ok');
+    renderDashboard();
+    navigateTo('flash-setup');
+    return;
+  }
+  renderFlashcard();
+}
+document.getElementById('flashYesBtn').addEventListener('click', ()=>advanceFlash(true));
+document.getElementById('flashNoBtn').addEventListener('click', ()=>advanceFlash(false));
+
+/* ============================================================
+   REVIEW PAGE
+============================================================ */
+function renderReviewPage(){
+  const todayList = buildDailyReviewList();
+  const el1 = document.getElementById('reviewToday');
+  if(todayList.length===0){
+    el1.innerHTML = emptyState('🎉','Tidak ada review hari ini','Semua vocabulary dalam kondisi baik!');
+  } else {
+    el1.innerHTML = `
+      <div style="display:flex; gap:8px; margin-bottom:14px;">
+        <button class="btn btn-primary" id="reviewFlashBtn" style="flex:1;">🃏 Mulai Flashcard Review</button>
+        <button class="btn btn-outline" id="reviewQuizBtn" style="flex:1;">🧠 Mulai Quiz Review</button>
+      </div>
+      ${todayList.map(v=>`
+        <div class="review-card-row" data-open-detail="${v.id}">
+          <span class="pill-flag ${v.language==='english'?'chip-lang en':'chip-lang ar'}">${v.language==='english'?'EN':'AR'}</span>
+          <div style="flex:1; min-width:0;">
+            <div class="word ${v.language==='arabic'?'ar-text':''}">${escapeHtml(v.word)}</div>
+            <div class="sub">${escapeHtml(v.meaning)} · ${statusLabel(v.status)}</div>
+          </div>
+          ${needsReview(v) ? '<span class="warn-tag">⚠️ Review</span>' : ''}
+        </div>
+      `).join('')}
+    `;
+    document.getElementById('reviewFlashBtn').addEventListener('click', ()=>{
+      quizPoolOverride = buildDailyReviewList();
+      flashState = { cards: shuffle(quizPoolOverride), index:0, flipped:false };
+      navigateTo('flash-play'); renderFlashcard();
+    });
+    document.getElementById('reviewQuizBtn').addEventListener('click', ()=>{
+      quizPoolOverride = buildDailyReviewList();
+      startQuiz('all', 'all', 'normal');
+    });
+  }
+
+  const needed = VOCAB.filter(needsReview).sort((a,b)=>b.quizWrong-a.quizWrong);
+  const el2 = document.getElementById('reviewNeeded');
+  if(needed.length===0){
+    el2.innerHTML = emptyState('👍','Tidak ada yang perlu diulang','Kerja bagus!');
+  } else {
+    el2.innerHTML = needed.map(v=>`
+      <div class="review-card-row" data-open-detail="${v.id}">
+        <span class="pill-flag ${v.language==='english'?'chip-lang en':'chip-lang ar'}">${v.language==='english'?'EN':'AR'}</span>
+        <div style="flex:1; min-width:0;">
+          <div class="word ${v.language==='arabic'?'ar-text':''}">${escapeHtml(v.word)}</div>
+          <div class="sub">Salah: ${v.quizWrong}x · Benar: ${v.quizCorrect}x</div>
+        </div>
+        <span class="warn-tag">⚠️ Perlu Review</span>
+      </div>
+    `).join('');
+  }
+}
+
+/* ============================================================
+   CREATE A SENTENCE
+============================================================ */
+const SENT_MAX_WORDS = 4;
+
+// Paired EN/ID and AR/ID templates so the Indonesian gloss lines up with
+// whichever slots were used in the generated sentence. {1}.. {n} are filled
+// with the chosen vocabulary's word (EN/AR) or meaning (ID) in selection order.
+const SENT_TEMPLATES = {
+  english: {
+    1: [
+      {en:"I try to {1} a little more every day.", id:"Saya berusaha untuk {1} sedikit lebih banyak setiap hari."},
+      {en:"It's important to remember to {1}.", id:"Penting untuk diingat agar selalu {1}."},
+      {en:"She decided to {1} before the deadline.", id:"Dia memutuskan untuk {1} sebelum tenggat waktu."},
+      {en:"We should {1} whenever we get the chance.", id:"Kita sebaiknya {1} kapan pun ada kesempatan."}
+    ],
+    2: [
+      {en:"I want to {1} while also learning to {2}.", id:"Saya ingin {1} sambil juga belajar untuk {2}."},
+      {en:"By staying {2}, I was finally able to {1}.", id:"Dengan tetap {2}, saya akhirnya bisa {1}."},
+      {en:"It takes both {1} and {2} to succeed.", id:"Dibutuhkan {1} dan {2} untuk bisa berhasil."},
+      {en:"He worked hard to {1} without forgetting to {2}.", id:"Dia bekerja keras untuk {1} tanpa lupa untuk {2}."}
+    ],
+    3: [
+      {en:"I want to {1} my goals by staying {2} and continuing to {3} every day.", id:"Saya ingin {1} tujuan saya dengan tetap {2} dan terus {3} setiap hari."},
+      {en:"To {1} something great, you need to stay {2} and always {3}.", id:"Untuk {1} sesuatu yang hebat, kamu perlu tetap {2} dan selalu {3}."},
+      {en:"She managed to {1}, stay {2}, and {3} at the same time.", id:"Dia berhasil {1}, tetap {2}, dan {3} pada saat yang sama."}
+    ],
+    4: [
+      {en:"I want to {1} my goals by staying {2}, {3}, and continuing to {4} every day.", id:"Saya ingin {1} tujuan saya dengan tetap {2}, {3}, dan terus {4} setiap hari."},
+      {en:"To really succeed, you need to {1}, stay {2}, keep {3}, and always {4}.", id:"Untuk benar-benar berhasil, kamu perlu {1}, tetap {2}, terus {3}, dan selalu {4}."}
+    ]
+  },
+  arabic: {
+    1: [
+      {ar:"أُحَاوِلُ أَنْ {1} كُلَّ يَوْمٍ.", id:"Saya berusaha untuk {1} setiap hari."},
+      {ar:"مِنَ المُهِمِّ أَنْ {1} دَائِمًا.", id:"Penting untuk selalu {1}."}
+    ],
+    2: [
+      {ar:"أُرِيدُ أَنْ {1} وَأَيْضًا أَنْ {2}.", id:"Saya ingin {1} dan juga {2}."},
+      {ar:"يَجِبُ أَنْ نَكُونَ {1} وَ {2}.", id:"Kita harus menjadi {1} dan {2}."}
+    ],
+    3: [
+      {ar:"أُرِيدُ أَنْ {1} وَأَنْ أَبْقَى {2} وَأَسْتَمِرَّ فِي {3} كُلَّ يَوْمٍ.", id:"Saya ingin {1} dan tetap {2} serta terus {3} setiap hari."}
+    ],
+    4: [
+      {ar:"أُرِيدُ أَنْ {1} وَأَبْقَى {2} وَ {3} وَأَسْتَمِرَّ فِي {4} كُلَّ يَوْمٍ.", id:"Saya ingin {1}, tetap {2}, {3}, dan terus {4} setiap hari."}
+    ]
+  }
+};
+
+function fillTemplate(tpl, values){
+  let out = tpl;
+  values.forEach((v,i)=>{ out = out.split(`{${i+1}}`).join(v); });
+  return out;
+}
+
+function generateSentence(lang, vocabItems){
+  const n = Math.min(vocabItems.length, SENT_MAX_WORDS);
+  const items = vocabItems.slice(0, n);
+  const bank = SENT_TEMPLATES[lang][n];
+  const chosen = bank[Math.floor(Math.random()*bank.length)];
+  const words = items.map(v=>v.word);
+  const meanings = items.map(v=>v.meaning);
+  const sentence = fillTemplate(lang==='english' ? chosen.en : chosen.ar, words);
+  const translation = fillTemplate(chosen.id, meanings);
+  return { sentence, translation, usedIds: items.map(v=>v.id), usedWords: words, language: lang };
+}
+
+/* ---------- Sentence Page rendering ---------- */
+let sentSearch = '';
+let sentLangTab = 'english'; // which language subset to generate from when selection is mixed
+
+function renderSentencePage(){
+  renderSentPicker();
+  renderSentLangToggle();
+  document.getElementById('sentResultWrap').innerHTML = '';
+  renderSavedSentences();
+}
+
+function renderSentPicker(){
+  const list = document.getElementById('sentPickerList');
+  const q = sentSearch.trim().toLowerCase();
+  const items = VOCAB.filter(v=>{
+    if(!q) return true;
+    return (v.word+' '+v.meaning).toLowerCase().includes(q);
+  }).sort((a,b)=>b.createdAt-a.createdAt);
+
+  if(items.length===0){
+    list.innerHTML = emptyState('📭','Belum ada vocabulary','Tambahkan vocabulary terlebih dahulu untuk membuat kalimat.');
+    return;
+  }
+  list.innerHTML = items.map(v=>`
+    <div class="picker-row ${selectedForSentence.has(v.id)?'checked':''}">
+      <label>
+        <input type="checkbox" data-select-vocab="${v.id}" ${selectedForSentence.has(v.id)?'checked':''}>
+        <span class="flagchip ${v.language==='english'?'en':'ar'}" style="flex-shrink:0;">${v.language==='english'?'🇬🇧':'🇸🇦'}</span>
+        <span style="min-width:0;">
+          <span class="w ${v.language==='arabic'?'ar-text':''}" style="display:block;">${escapeHtml(v.word)}</span>
+          <span class="m">${escapeHtml(v.meaning)}</span>
+        </span>
+      </label>
+    </div>
+  `).join('');
+}
+document.getElementById('sentSearchInput').addEventListener('input', e=>{
+  sentSearch = e.target.value;
+  renderSentPicker();
+});
+// keep the picker's checked-state in sync visually when toggled from here too
+document.addEventListener('change', e=>{
+  const cb = e.target.closest('#sentPickerList [data-select-vocab]');
+  if(!cb) return;
+  const row = cb.closest('.picker-row');
+  if(row) row.classList.toggle('checked', cb.checked);
+  renderSentLangToggle();
+});
+
+function renderSentLangToggle(){
+  const wrap = document.getElementById('sentLangToggleWrap');
+  const selected = VOCAB.filter(v=>selectedForSentence.has(v.id));
+  const hasEn = selected.some(v=>v.language==='english');
+  const hasAr = selected.some(v=>v.language==='arabic');
+  if(hasEn && hasAr){
+    if(sentLangTab!=='english' && sentLangTab!=='arabic') sentLangTab = 'english';
+    wrap.innerHTML = `
+      <div class="lang-toggle">
+        <button type="button" data-lt="english" class="${sentLangTab==='english'?'active':''}">🇬🇧 English Sentence</button>
+        <button type="button" data-lt="arabic" class="${sentLangTab==='arabic'?'active':''}">🇸🇦 Arabic Sentence</button>
+      </div>`;
+    wrap.querySelectorAll('[data-lt]').forEach(b=>b.addEventListener('click', ()=>{ sentLangTab=b.dataset.lt; renderSentLangToggle(); }));
+  } else {
+    wrap.innerHTML = '';
+    if(hasAr && !hasEn) sentLangTab = 'arabic';
+    else sentLangTab = 'english';
+  }
+}
+
+document.getElementById('generateSentenceBtn').addEventListener('click', ()=>{
+  const warnEl = document.getElementById('sentWarn');
+  warnEl.style.display = 'none';
+  const selected = VOCAB.filter(v=>selectedForSentence.has(v.id));
+  if(selected.length===0){
+    warnEl.style.display = 'block';
+    warnEl.textContent = 'Please select at least one vocabulary.';
+    return;
+  }
+  const hasEn = selected.some(v=>v.language==='english');
+  const hasAr = selected.some(v=>v.language==='arabic');
+  const lang = (hasEn && hasAr) ? sentLangTab : (hasAr ? 'arabic' : 'english');
+  const pool = selected.filter(v=>v.language===lang);
+  if(pool.length===0){
+    warnEl.style.display = 'block';
+    warnEl.textContent = `Tidak ada vocabulary ${lang==='english'?'English':'Arabic'} yang dipilih.`;
+    return;
+  }
+  if(pool.length > SENT_MAX_WORDS){
+    showToast(`Menggunakan ${SENT_MAX_WORDS} vocabulary pertama agar kalimat tetap natural.`, 'ok');
+  }
+
+  const resultWrap = document.getElementById('sentResultWrap');
+  resultWrap.innerHTML = `<div class="sentence-loading"><div class="spinner"></div><span>Creating your sentence...</span></div>`;
+  document.getElementById('generateSentenceBtn').disabled = true;
+
+  setTimeout(()=>{
+    const result = generateSentence(lang, pool);
+    renderSentenceResult(result);
+    document.getElementById('generateSentenceBtn').disabled = false;
+  }, 650);
+});
+
+function renderSentenceResult(result){
+  const resultWrap = document.getElementById('sentResultWrap');
+  const usedVocab = result.usedIds.map(id=>VOCAB.find(v=>v.id===id)).filter(Boolean);
+  resultWrap.innerHTML = `
+    <div class="sentence-result">
+      <div class="lbl">${result.language==='english' ? 'English' : 'Arabic'}</div>
+      <div class="en-sent ${result.language==='arabic'?'ar-text':''}">${escapeHtml(result.sentence)}</div>
+      <div class="lbl" style="margin-top:14px;">Indonesian</div>
+      <div class="id-sent">${escapeHtml(result.translation)}</div>
+      <div class="divider"></div>
+      <div class="lbl">Vocabulary Digunakan</div>
+      <div class="used-chips">${usedVocab.map(v=>`<span class="tagchip">${escapeHtml(v.word)}</span>`).join('')}</div>
+      <div class="actions">
+        <button type="button" class="btn btn-outline" id="regenSentenceBtn">🔄 Buat Lagi</button>
+        <button type="button" class="btn btn-primary" id="saveSentenceBtn">💾 Save Sentence</button>
+      </div>
+    </div>
+  `;
+  resultWrap._lastResult = result;
+  document.getElementById('regenSentenceBtn').addEventListener('click', ()=>{
+    document.getElementById('generateSentenceBtn').click();
+  });
+  document.getElementById('saveSentenceBtn').addEventListener('click', ()=>{
+    SENTENCES.unshift({
+      id: uid(),
+      language: result.language,
+      sentence: result.sentence,
+      translation: result.translation,
+      usedWords: usedVocab.map(v=>({id:v.id, word:v.word})),
+      createdAt: Date.now()
+    });
+    persistSentences();
+    showToast('✓ Kalimat disimpan', 'ok');
+    renderSavedSentences();
+  });
+}
+
+function renderSavedSentences(){
+  const el = document.getElementById('savedSentencesList');
+  if(SENTENCES.length===0){
+    el.innerHTML = emptyState('✍️','Belum ada kalimat tersimpan','Buat kalimat dari vocabulary lalu klik "Save Sentence".');
+    return;
+  }
+  el.innerHTML = SENTENCES.map(s=>`
+    <div class="sentence-card">
+      <button type="button" class="del-sentence" data-delete-sentence="${s.id}">✕</button>
+      <div class="en-sent ${s.language==='arabic'?'ar-text':''}">${escapeHtml(s.sentence)}</div>
+      <div class="id-sent">${escapeHtml(s.translation)}</div>
+      <div class="meta-row">
+        <div class="used-chips">${s.usedWords.map(w=>`<span class="tagchip">${escapeHtml(w.word)}</span>`).join('')}</div>
+        <span class="date">${fmtDate(s.createdAt)}</span>
+      </div>
+    </div>
+  `).join('');
+}
+document.addEventListener('click', async (e)=>{
+  const delBtn = e.target.closest('[data-delete-sentence]');
+  if(!delBtn) return;
+  const id = delBtn.dataset.deleteSentence;
+  const ok = await askConfirm({title:'Hapus Kalimat?', text:'Kalimat tersimpan ini akan dihapus permanen.', okLabel:'🗑️ Hapus', icon:'🗑️'});
+  if(!ok) return;
+  SENTENCES = SENTENCES.filter(s=>s.id!==id);
+  persistSentences();
+  showToast('✓ Kalimat dihapus', 'ok');
+  renderSavedSentences();
+});
+
+/* ============================================================
+   PROGRESS PAGE
+============================================================ */
+function renderProgressPage(){
+  const s = computeStats();
+  document.getElementById('progressStats').innerHTML = `
+    <div class="stat-card"><div class="lbl">📚 Total</div><div class="num">${s.total}</div></div>
+    <div class="stat-card"><div class="lbl">🔴 Baru</div><div class="num" style="color:var(--danger)">${s.baru}</div></div>
+    <div class="stat-card"><div class="lbl">🟡 Sedang</div><div class="num" style="color:var(--warn)">${s.sedang}</div></div>
+    <div class="stat-card"><div class="lbl">🟢 Dikuasai</div><div class="num" style="color:var(--success)">${s.dikuasai}</div></div>
+    <div class="stat-card"><div class="lbl">🎯 Accuracy Keseluruhan</div><div class="num">${s.acc}%</div></div>
+  `;
+
+  const rows = [...VOCAB].sort((a,b)=>(b.quizCorrect+b.quizWrong)-(a.quizCorrect+a.quizWrong));
+  const table = document.getElementById('progressTable');
+  if(rows.length===0){
+    table.innerHTML = `<tr><td style="padding:24px; text-align:center; color:var(--muted);">Belum ada data progress.</td></tr>`;
+    return;
+  }
+  table.innerHTML = `
+    <thead><tr><th>Word</th><th>Quiz</th><th>Benar</th><th>Salah</th><th>Accuracy</th><th></th></tr></thead>
+    <tbody>
+    ${rows.map(v=>{
+      const t = v.quizCorrect+v.quizWrong;
+      const acc = t>0 ? Math.round((v.quizCorrect/t)*100) : 0;
+      return `<tr>
+        <td><span class="chip-lang ${v.language==='english'?'en':'ar'}" style="margin-right:6px;">${v.language==='english'?'EN':'AR'}</span>${escapeHtml(v.word)}</td>
+        <td>${t}</td>
+        <td style="color:var(--success); font-weight:700;">${v.quizCorrect}</td>
+        <td style="color:var(--danger); font-weight:700;">${v.quizWrong}</td>
+        <td><span class="acc-bar"><span class="acc-bar-fill" style="width:${acc}%;"></span></span>${t>0 ? acc+'%' : '–'}</td>
+        <td>${needsReview(v) ? '<span class="warn-tag">⚠️</span>' : ''}</td>
+      </tr>`;
+    }).join('')}
+    </tbody>
+  `;
+}
+
+/* ============================================================
+   EXPORT / IMPORT / BACKUP / RESTORE
+============================================================ */
+function downloadJSON(obj, filename){
+  const blob = new Blob([JSON.stringify(obj, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById('exportBtn').addEventListener('click', ()=>{
+  downloadJSON({vocabulary:VOCAB, exportedAt:Date.now()}, 'bank-vocabulary-export.json');
+  showToast('✓ Data berhasil di-export', 'ok');
+});
+document.getElementById('backupBtn').addEventListener('click', ()=>{
+  downloadJSON({vocabulary:VOCAB, quizHistory:HISTORY, settings:SETTINGS, quizStatistics:QSTATS, savedSentences:SENTENCES, backupAt:Date.now()}, 'bank-vocabulary-backup.json');
+  showToast('✓ Backup berhasil dibuat', 'ok');
+});
+
+function mergeImportedVocab(list){
+  if(!Array.isArray(list)) return 0;
+  const existingIds = new Set(VOCAB.map(v=>v.id));
+  let added = 0;
+  list.forEach(item=>{
+    if(!item || !item.word || !item.language) return;
+    if(item.id && existingIds.has(item.id)) return; // skip existing
+    const dup = findDuplicate(item.language, item.word, null);
+    if(dup) return;
+    VOCAB.push({
+      id: item.id && !existingIds.has(item.id) ? item.id : uid(),
+      language: item.language, word: item.word, meaning: item.meaning || '',
+      pronunciation: item.pronunciation || '', example: item.example || '',
+      exampleTranslation: item.exampleTranslation || '', category: item.category || 'General',
+      level: item.level || (item.language==='english' ? 'A1' : 'Beginner'),
+      status: item.status || 'baru',
+      createdAt: item.createdAt || Date.now(), updatedAt: item.updatedAt || Date.now(),
+      quizCorrect: item.quizCorrect || 0, quizWrong: item.quizWrong || 0,
+      lastReviewed: item.lastReviewed || null
+    });
+    added++;
+  });
+  return added;
+}
+
+function handleFileImport(file, isBackup){
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      const data = JSON.parse(reader.result);
+      const list = Array.isArray(data) ? data : (data.vocabulary || []);
+      const added = mergeImportedVocab(list);
+      if(isBackup){
+        if(data.quizHistory) { HISTORY = [...HISTORY, ...data.quizHistory].slice(0,200); persistHistory(); }
+        if(data.quizStatistics){
+          QSTATS.totalQuiz += data.quizStatistics.totalQuiz || 0;
+          QSTATS.totalCorrect += data.quizStatistics.totalCorrect || 0;
+          QSTATS.totalWrong += data.quizStatistics.totalWrong || 0;
+          persistQStats();
+        }
+        if(Array.isArray(data.savedSentences)){
+          const existingSentIds = new Set(SENTENCES.map(s=>s.id));
+          const newSentences = data.savedSentences.filter(s=>s && s.id && !existingSentIds.has(s.id));
+          SENTENCES = [...newSentences, ...SENTENCES];
+          persistSentences();
+        }
+      }
+      persistVocab();
+      showToast(`✓ ${added} vocabulary berhasil diimport`, 'ok');
+      renderDashboard();
+      if(currentView==='vocab') renderVocabPage();
+    }catch(e){
+      showToast('File tidak valid atau rusak.', 'err');
+    }
+  };
+  reader.readAsText(file);
+}
+document.getElementById('importFile').addEventListener('change', e=>{
+  if(e.target.files[0]) handleFileImport(e.target.files[0], false);
+  e.target.value = '';
+});
+document.getElementById('restoreFile').addEventListener('change', e=>{
+  if(e.target.files[0]) handleFileImport(e.target.files[0], true);
+  e.target.value = '';
+});
+
+document.getElementById('resetAllBtn').addEventListener('click', async ()=>{
+  const ok = await askConfirm({title:'Hapus Semua Data?', text:'Seluruh vocabulary, statistik, history quiz, dan kalimat tersimpan akan dihapus permanen dari browser ini.', okLabel:'Ya, Hapus Semua', icon:'🗑️'});
+  if(!ok) return;
+  VOCAB = []; HISTORY = []; QSTATS = {totalQuiz:0, totalCorrect:0, totalWrong:0}; SENTENCES = [];
+  selectedForSentence.clear();
+  persistVocab(); persistHistory(); persistQStats(); persistSentences();
+  showToast('✓ Semua data telah dihapus', 'ok');
+  renderDashboard();
+  navigateTo('dashboard');
+});
+
+/* ============================================================
+   INIT
+============================================================ */
+updateSelectionBar();
+navigateTo('dashboard');
+
+})();
+</script>
+</body>
+</html>
